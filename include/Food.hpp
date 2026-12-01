@@ -1,3 +1,4 @@
+#pragma once
 #include "Cell.hpp"
 
 class Food : public Cell {
