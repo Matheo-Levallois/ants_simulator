@@ -1,3 +1,8 @@
+#include "Cell.hpp"
+#include "../src/enum/InternState.cpp"
+#include "../src/Movement/IMove.cpp"
+
+
 namespace ant {
     class Ant {
         public:
@@ -5,12 +10,18 @@ namespace ant {
             Ant(int lifeTime, int TimeBeforeDeath);
             virtual void move();
             virtual void returnToNest();
+            Cell* getCurrentCell();
+            void setCurrentCell(Cell *cell);
+            InternState getInternState();
+            virtual int consomeFood();
 
         private: 
-            //Case[] memory;
+            Cell* memory;
             int lifeTime;
             int TimeBeforeDeath;
-            //Case nest;
-            
+            Cell* nest;
+            Cell *currentCell;
+            InternState internState;
+            IMove *moveStrategy;
     };
 };

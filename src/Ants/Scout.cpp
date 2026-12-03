@@ -9,8 +9,8 @@ class Scout : public ant::Ant {
             ant::Ant(100, 10);
         };
         
-        void move() {
-            // Implementation of move function for Scout class
+        void move(ant::Ant ant) {
+            
         };
         
         void returnToNest(){

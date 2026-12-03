@@ -1,5 +1,8 @@
 # fourmis_CPP
 
+##
+Link to create class : https://stackoverflow.com/questions/41087485/how-to-divide-class-in-c-into-hpp-and-cpp-files
+
 
 
 ## Getting started

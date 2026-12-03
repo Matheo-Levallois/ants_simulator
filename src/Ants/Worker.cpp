@@ -7,14 +7,13 @@ class Worker : public ant::Ant {
         Worker() {
             ant::Ant(100, 10);
         };
-        void move() {
-            // Implementation of move function for Worker class
-        };
-        void returnToNest(){
-            // Implementation of returnToNest function for Worker class
-        };
-        void realesePheromone() {
-            // Implementation of realesePheromone function for Worker class
+        
+        executeAction() {
+            if (this->getInternState() == InternState::MOVE) {
+                this->moveStrategy->move(*this);
+            } else if (this->getInternState() == InternState::ACTION) {
+                this->consomeFood();
+            }
         };
     private:
         int pheromoneQuantity;
