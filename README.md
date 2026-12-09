@@ -1,6 +1,8 @@
 # fourmis_CPP
 
-## Compilation et lancement
+##
+Link to create class : https://stackoverflow.com/questions/41087485/how-to-divide-class-in-c-into-hpp-and-cpp-files
+
 
 Le projet utilise SFML 2.5 ou une version ultérieure de SFML 2. Sous Debian ou Ubuntu, installez les dépendances avec :
 
