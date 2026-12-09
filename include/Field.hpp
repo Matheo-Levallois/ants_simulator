@@ -2,6 +2,7 @@
 
 #include "Cell.hpp"
 #include "Colony.hpp"
+#include "Ant.hpp"
 #include <memory>
 #include <random>
 #include <vector>
@@ -37,4 +38,5 @@ public:
     void updatePheromones(double evaporationRate = 0.05, double diffusionRate = 0.002);
     void display() const;
     bool hasAdjacentObstacle(int x, int y) const;
+    void moveAnt(Cell* sourceCell, Cell* targetCell, ant::Ant& ant);
 };

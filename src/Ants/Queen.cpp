@@ -1,27 +1,20 @@
-#include "../../include/Ant.hpp"
-#include <random>
-#include "./Worker.cpp"
-#include "./Soldier.cpp"
-#include "./Scout.cpp"
+#include "../../include/Ants/queen.hpp"
+#include "../../include/Ants/Scout.hpp"
+#include "../../include/Ants/Soldier.hpp"
+#include "../../include/Ants/Worker.hpp"
 
-using namespace ant;
+#include <cstdlib>
+#include <memory>
 
-class Queen : public ant::Ant {
-    
-    public:
-        Queen(): Ant(1000, 100) {
-        };
-        
-        Ant createAnt() {
+Queen::Queen() : ant::Ant(1000, 100) {}
 
-            int X = rand() % 100;
-            switch (X) {
-                case 0 ... 79:
-                    return Worker();
-                case 80 ... 94:
-                    return Soldier();
-                case 95 ... 99:
-                    return Scout();
-            }
-        }
-};
+std::unique_ptr<ant::Ant> Queen::createAnt() {
+    const int choice = std::rand() % 100;
+    if (choice < 80) {
+        return std::make_unique<Worker>();
+    }
+    if (choice < 95) {
+        return std::make_unique<Soldier>();
+    }
+    return std::make_unique<Scout>();
+}

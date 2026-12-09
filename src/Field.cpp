@@ -2,6 +2,7 @@
 #include "Empty.hpp"
 #include "Food.hpp"
 #include "Obstacle.hpp"
+#include "Ant.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -280,4 +281,20 @@ void Field::display() const {
         }
         std::cout << '\n';
     }
+}
+
+void Field::moveAnt(Cell* sourceCell, Cell* targetCell, ant::Ant& ant) {
+    if (!sourceCell || !targetCell) {
+        throw std::invalid_argument("Source or target cell is null");
+    }
+    if (!sourceCell->isAccessible() || !targetCell->isAccessible()) {
+        throw std::invalid_argument("Source or target cell is not accessible");
+    }
+    if (sourceCell->getAntCount() <= 0) {
+        throw std::logic_error("No ants in the source cell to move");
+    }
+
+    sourceCell->decrementAnts();
+    targetCell->incrementAnts();
+    ant.setCurrentCell(targetCell);
 }

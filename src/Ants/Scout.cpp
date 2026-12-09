@@ -1,20 +1,7 @@
-#include "../../include/Ant.hpp"
+#include "../../include/Ants/Scout.hpp"
 
-using namespace ant;
+Scout::Scout() : ant::Ant(100, 10) {}
 
-class Scout : public ant::Ant {
-    
-    public:
-        Scout() {
-            ant::Ant(100, 10);
-        };
-        
-        void move(ant::Ant ant) {
-            
-        };
-        
-        void returnToNest(){
-            // Implementation of returnToNest function for Scout class
-        };
+void Scout::move() {}
 
-};
+void Scout::returnToNest() {}

@@ -8,8 +8,9 @@ TEST_DIR  := test
 TARGET      := ant_colony
 TEST_TARGET := test_cells
 
-# Tous les .cpp de src/ sauf main.cpp (utilisés par le programme ET les tests)
-LIB_SRCS := $(filter-out $(SRC_DIR)/main.cpp, $(wildcard $(SRC_DIR)/*.cpp))
+# Tous les .cpp de src/ et de ses sous-dossiers, sauf main.cpp.
+LIB_SRCS := $(filter-out $(SRC_DIR)/main.cpp, \
+	$(wildcard $(SRC_DIR)/*.cpp $(SRC_DIR)/*/*.cpp))
 LIB_OBJS := $(patsubst $(SRC_DIR)/%.cpp, $(BUILD_DIR)/%.o, $(LIB_SRCS))
 
 MAIN_OBJ := $(BUILD_DIR)/main.o
@@ -29,6 +30,7 @@ $(TEST_TARGET): $(LIB_OBJS) $(TEST_OBJ)
 	$(CXX) $(CXXFLAGS) $^ -o $@
 
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp | $(BUILD_DIR)
+	mkdir -p $(dir $@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(BUILD_DIR)/test_cells.o: $(TEST_DIR)/test_cells.cpp | $(BUILD_DIR)

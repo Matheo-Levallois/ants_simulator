@@ -1,24 +1,9 @@
-#include "../../include/Ant.hpp"
+#include "../../include/Ants/Soldier.hpp"
 
-using namespace ant;
+Soldier::Soldier() : ant::Ant(150, 15) {}
 
-class Soldier : public ant::Ant {
-    
-    public:
-        Soldier() {
-            ant::Ant(150, 15);
-        };
-        
-        void move() {
-            // Implementation of move function for Soldier class
-        };
-        
-        void returnToNest(){
-            // Implementation of returnToNest function for Soldier class
-        };
+void Soldier::move() {}
 
-        void attack() {
-            // Implementation of attack function for Soldier class
-        };
+void Soldier::returnToNest() {}
 
-};
+void Soldier::attack() {}

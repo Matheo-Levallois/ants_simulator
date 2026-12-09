@@ -1,5 +1,2 @@
 
-class IAction {
-    public: 
-        virtual void action() = 0;
-};
+#include "../../include/IAction.hpp"
