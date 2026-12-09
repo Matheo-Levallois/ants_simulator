@@ -101,7 +101,7 @@ std::vector<std::pair<int, int>> Field::buildBlock(int startX, int startY, int s
     static constexpr int dx[4] = {0, 0, -1, 1};
     static constexpr int dy[4] = {-1, 1, 0, 0};
 
-    if (!isEmptyCell(startX, startY)) {
+    if (!isEmptyCell(startX, startY) || hasAdjacentObstacle(startX, startY)) {
         return {};
     }
     
@@ -137,6 +137,7 @@ std::vector<std::pair<int, int>> Field::buildBlock(int startX, int startY, int s
     }
     return block;
 }
+
 
 bool Field::hasAdjacentObstacle(int x, int y) const {
     for (Cell* neighbor : getNeighbors4(x, y)) {
@@ -179,7 +180,6 @@ void Field::placeObstacles() {
 }
 
 void Field::placeFood() {
-    // 1. Small isolated stocks: 10 units each on 0.02% of total surface
     int smallStockCount = std::max(1, static_cast<int>(std::round(width * height * 0.0002)));
     std::uniform_int_distribution<int> xDist(0, width - 1);
     std::uniform_int_distribution<int> yDist(0, height - 1);
@@ -195,7 +195,6 @@ void Field::placeFood() {
             continue;
         }
 
-        // Ensure isolation from other food cells
         bool isolated = true;
         for (Cell* neighbor : getNeighbors8(x, y)) {
             if (dynamic_cast<Food*>(neighbor) != nullptr) {
@@ -211,7 +210,6 @@ void Field::placeFood() {
         ++placedSmall;
     }
 
-    // 2. Two large compact stocks: 100,000 units spread over 5 cells (20,000 per cell) near borders
     int placedLarge = 0;
     int margin = std::min({10, width / 4, height / 4});
     attempts = 0;
@@ -249,11 +247,9 @@ void Field::updatePheromones(double evaporationRate, double diffusionRate) {
             }
 
             double current = cell->getPheromones();
-            // Evaporation
             double remaining = current * (1.0 - evaporationRate);
             nextPheromones[y][x] += remaining;
 
-            // Diffusion to non-obstacle neighbors (8-neighborhood)
             if (current > 0.0 && diffusionRate > 0.0) {
                 auto neighbors = getNeighbors8(x, y);
                 double diffused = current * diffusionRate;

@@ -1,11 +1,15 @@
 #include "Field.hpp"
+#include <algorithm>
 #include <iostream>
+#include <utility>
+#include <vector>
+
 
 int main() {
-    Field terrain = Field::createField(211, 201);
+    Field field = Field::createField(210, 201);
 
-    std::cout << "Legende : C = Colonie, # = Obstacle, F = Nourriture, . = Vide\n\n";
-    terrain.display();
+    std::cout << "Field \n\n";
+    field.display();
 
     return 0;
-} 
+}

@@ -1,0 +1,37 @@
+[
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/main.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/main.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/main.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Cell.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Cell.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Cell.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Colony.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Colony.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Colony.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Empty.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Empty.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Empty.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Field.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Field.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Field.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Food.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Food.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Food.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Obstacle.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Obstacle.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Obstacle.cpp"
+}
+]
