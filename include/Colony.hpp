@@ -4,12 +4,14 @@
 #include <memory>
 #include <vector>
 
-class Ant;
+namespace ant {
+    class Ant;
+}
 
 class Colony : public Cell {
 private:
     double foodUnits;
-    std::vector<std::unique_ptr<Ant>> ants;
+    std::vector<std::unique_ptr<ant::Ant>> ants;
 
 public:
     Colony(int x, int y, double initialFood = 2.0);
@@ -22,6 +24,6 @@ public:
     void addFood(double amount);
     bool consumeFood(double amount);
 
-    void addAnt(std::unique_ptr<Ant> ant);
-    std::vector<std::unique_ptr<Ant>>& getAnts();
+    void addAnt(std::unique_ptr<ant::Ant> ant);
+    std::vector<std::unique_ptr<ant::Ant>>& getAnts();
 };

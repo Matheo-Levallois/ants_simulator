@@ -8,4 +8,4 @@ bool Obstacle::isAccessible() const {
 
 char Obstacle::getSymbol() const {
     return '#';
-}
+} 
