@@ -57,7 +57,7 @@ int main() {
     auto queen = std::make_unique<Queen>();
     queen->setCurrentCell(field.getColony());
     
-    queen->createAnt();
+    queen->createAnt(queen->getCurrentCell());
 
     window.setVerticalSyncEnabled(true);
 
@@ -80,7 +80,7 @@ int main() {
         countHours++;
         if (countHours == 24) {
             field.updatePheromones();
-            field.getColony()->addAnt(std::move(queen->createAnt()));
+            field.getColony()->addAnt(std::move(queen->createAnt(queen->getCurrentCell())));
             countHours = 0;
 
         }

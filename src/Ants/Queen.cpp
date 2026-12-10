@@ -8,14 +8,18 @@
 
 Queen::Queen() : ant::Ant(1000, 100) {}
 
-std::unique_ptr<ant::Ant> Queen::createAnt() {
+std::unique_ptr<ant::Ant> Queen::createAnt(Cell* spawnCell) {
     const int choice = std::rand() % 100;
-    return std::make_unique<Scout>();
+    Ant *newAnt = nullptr;
     if (choice < 80) {
-        return std::make_unique<Worker>();
+        newAnt = new Worker();
     }
-    if (choice < 95) {
-        return std::make_unique<Soldier>();
+    else if (choice >= 80 && choice < 95) {
+        newAnt = new Soldier();
+    }   
+    else if(choice >= 95){
+        newAnt = new Scout();
     }
-    
+    newAnt->setCurrentCell(spawnCell);
+    return std::unique_ptr<ant::Ant>(newAnt);
 }

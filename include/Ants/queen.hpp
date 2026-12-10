@@ -5,5 +5,5 @@ class Queen : public ant::Ant {
     
 public:
     Queen();
-    std::unique_ptr<ant::Ant> createAnt();
+    std::unique_ptr<ant::Ant> createAnt(Cell* spawnCell);
 };

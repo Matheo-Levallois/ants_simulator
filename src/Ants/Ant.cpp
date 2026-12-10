@@ -1,8 +1,9 @@
 #include "../../include/Ant.hpp"
 #include <stdexcept>
+#include <iostream>
 
 namespace ant {
-    ant::Ant::Ant() : Ant(100, 10) {}
+    ant::Ant::Ant() : Ant(0, 10) {}
 
     ant::Ant::Ant(int lifeTime, int TimeBeforeDeath)
         : lifeTime(lifeTime), TimeBeforeDeath(TimeBeforeDeath) {}

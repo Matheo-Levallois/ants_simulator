@@ -1,12 +1,14 @@
 #include "Action/BabyMove.hpp"
 #include "Ant.hpp"
 #include "Field.hpp"
+#include "Ants/Scout.hpp"
 #include "../../include/Action/ScoutMove.hpp"
 #include "../../include/Action/WorkerMove.hpp"
-
 #include <algorithm>
 
 void BabyMove::execute(Field& field, ant::Ant& ant) {
+
+
     auto neighborCell = field.getNeighbors8(ant.getCurrentCell()->getX(), ant.getCurrentCell()->getY());
     Cell* targetCell = nullptr; 
     for(const auto& n: neighborCell){
@@ -18,9 +20,11 @@ void BabyMove::execute(Field& field, ant::Ant& ant) {
     if (targetCell) {
         field.moveAnt(ant.getCurrentCell(), targetCell, ant);
     }
-    if(ant.getTurnBeforeEvolution() == ant.getLifeTime()) {
-        if(ant.getTurnBeforeEvolution() == 2) {
+    
+    if (ant.getLifeTime() >= ant.getTurnBeforeEvolution()) {
+        if (dynamic_cast<Scout*>(&ant) != nullptr) {
             ant.setAction(std::make_shared<ScoutMove>());
+
         } else {
             ant.setAction(std::make_shared<WorkerMove>());
         }
