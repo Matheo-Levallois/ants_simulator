@@ -1,6 +1,13 @@
 #include <SFML/Graphics.hpp>
-#include "Cell.hpp"
-#include "Field.hpp"
+
+#include "include/Action/ScoutMove.hpp"
+#include "include/Ants/Scout.hpp"
+#include "include/Ants/queen.hpp"
+#include "include/Cell.hpp"
+#include "include/Field.hpp"
+
+#include <memory>
+#include <utility>
 
 namespace {
 
@@ -36,11 +43,22 @@ sf::Color colorForCell(const Cell* cell) {
 }
 
 int main() {
+    int countHours = 0;
     Field field = Field::createField(210, 201);
     sf::RenderWindow window(
         sf::VideoMode(804, 840),
-        "Fourmis - rouge: colonie, gris: obstacle, jaune: nourriture"
+        "Fourmis - scout bleu, colonie rouge, obstacle gris, nourriture jaune"
     );
+    auto scout = std::make_unique<Scout>();
+    scout->setCurrentCell(field.getColony());
+    scout->setAction(std::make_shared<ScoutMove>());
+    field.getColony()->addAnt(std::move(scout));
+
+    auto queen = std::make_unique<Queen>();
+    queen->setCurrentCell(field.getColony());
+    
+    queen->createAnt();
+
     window.setVerticalSyncEnabled(true);
 
     const float cellWidth = static_cast<float>(window.getSize().x) / field.getWidth();
@@ -56,6 +74,23 @@ int main() {
             }
         }
 
+        
+        //scout->executeAction(field);
+
+        countHours++;
+        if (countHours == 24) {
+            field.updatePheromones();
+            field.getColony()->addAnt(std::move(queen->createAnt()));
+            countHours = 0;
+
+        }
+        
+        for (auto& ant : field.getColony()->getAnts()) {
+            ant->executeAction(field);
+
+        }
+
+
         window.clear(sf::Color(30, 30, 30));
         for (int y = 0; y < field.getHeight(); ++y) {
             for (int x = 0; x < field.getWidth(); ++x) {
@@ -65,6 +100,21 @@ int main() {
                 window.draw(cellShape);
             }
         }
+
+        for (auto& ant : field.getColony()->getAnts()) {
+
+            const Cell* antCell = ant->getCurrentCell();
+            if (antCell) {
+                cellShape.setPosition(antCell->getX() * cellWidth, antCell->getY() * cellHeight);
+                cellShape.setFillColor(sf::Color(60, 170, 255));
+                window.draw(cellShape);
+            }
+
+
+        }
+
+        
+
         window.display();
     }
 

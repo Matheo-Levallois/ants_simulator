@@ -527,6 +527,102 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/main.cpp.s
 .PHONY : main.cpp.s
 
+src/Action/ScoutMove.o: src/Action/ScoutMove.cpp.o
+.PHONY : src/Action/ScoutMove.o
+
+# target to build an object file
+src/Action/ScoutMove.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/ScoutMove.cpp.o
+.PHONY : src/Action/ScoutMove.cpp.o
+
+src/Action/ScoutMove.i: src/Action/ScoutMove.cpp.i
+.PHONY : src/Action/ScoutMove.i
+
+# target to preprocess a source file
+src/Action/ScoutMove.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/ScoutMove.cpp.i
+.PHONY : src/Action/ScoutMove.cpp.i
+
+src/Action/ScoutMove.s: src/Action/ScoutMove.cpp.s
+.PHONY : src/Action/ScoutMove.s
+
+# target to generate assembly for a file
+src/Action/ScoutMove.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/ScoutMove.cpp.s
+.PHONY : src/Action/ScoutMove.cpp.s
+
+src/Ants/Ant.o: src/Ants/Ant.cpp.o
+.PHONY : src/Ants/Ant.o
+
+# target to build an object file
+src/Ants/Ant.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Ant.cpp.o
+.PHONY : src/Ants/Ant.cpp.o
+
+src/Ants/Ant.i: src/Ants/Ant.cpp.i
+.PHONY : src/Ants/Ant.i
+
+# target to preprocess a source file
+src/Ants/Ant.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Ant.cpp.i
+.PHONY : src/Ants/Ant.cpp.i
+
+src/Ants/Ant.s: src/Ants/Ant.cpp.s
+.PHONY : src/Ants/Ant.s
+
+# target to generate assembly for a file
+src/Ants/Ant.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Ant.cpp.s
+.PHONY : src/Ants/Ant.cpp.s
+
+src/Ants/Queen.o: src/Ants/Queen.cpp.o
+.PHONY : src/Ants/Queen.o
+
+# target to build an object file
+src/Ants/Queen.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Queen.cpp.o
+.PHONY : src/Ants/Queen.cpp.o
+
+src/Ants/Queen.i: src/Ants/Queen.cpp.i
+.PHONY : src/Ants/Queen.i
+
+# target to preprocess a source file
+src/Ants/Queen.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Queen.cpp.i
+.PHONY : src/Ants/Queen.cpp.i
+
+src/Ants/Queen.s: src/Ants/Queen.cpp.s
+.PHONY : src/Ants/Queen.s
+
+# target to generate assembly for a file
+src/Ants/Queen.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Queen.cpp.s
+.PHONY : src/Ants/Queen.cpp.s
+
+src/Ants/Scout.o: src/Ants/Scout.cpp.o
+.PHONY : src/Ants/Scout.o
+
+# target to build an object file
+src/Ants/Scout.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Scout.cpp.o
+.PHONY : src/Ants/Scout.cpp.o
+
+src/Ants/Scout.i: src/Ants/Scout.cpp.i
+.PHONY : src/Ants/Scout.i
+
+# target to preprocess a source file
+src/Ants/Scout.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Scout.cpp.i
+.PHONY : src/Ants/Scout.cpp.i
+
+src/Ants/Scout.s: src/Ants/Scout.cpp.s
+.PHONY : src/Ants/Scout.s
+
+# target to generate assembly for a file
+src/Ants/Scout.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Scout.cpp.s
+.PHONY : src/Ants/Scout.cpp.s
+
 src/Cell.o: src/Cell.cpp.o
 .PHONY : src/Cell.o
 
@@ -712,6 +808,18 @@ help:
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
+	@echo "... src/Action/ScoutMove.o"
+	@echo "... src/Action/ScoutMove.i"
+	@echo "... src/Action/ScoutMove.s"
+	@echo "... src/Ants/Ant.o"
+	@echo "... src/Ants/Ant.i"
+	@echo "... src/Ants/Ant.s"
+	@echo "... src/Ants/Queen.o"
+	@echo "... src/Ants/Queen.i"
+	@echo "... src/Ants/Queen.s"
+	@echo "... src/Ants/Scout.o"
+	@echo "... src/Ants/Scout.i"
+	@echo "... src/Ants/Scout.s"
 	@echo "... src/Cell.o"
 	@echo "... src/Cell.i"
 	@echo "... src/Cell.s"

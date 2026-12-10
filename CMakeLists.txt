@@ -11,6 +11,10 @@ add_executable(fourmis_cpp
     src/Field.cpp
     src/Food.cpp
     src/Obstacle.cpp
+    src/Action/ScoutMove.cpp
+    src/Ants/Ant.cpp
+    src/Ants/Queen.cpp
+    src/Ants/Scout.cpp
 )
 target_include_directories(fourmis_cpp PRIVATE include)
 target_compile_features(fourmis_cpp PRIVATE cxx_std_17)

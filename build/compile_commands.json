@@ -33,5 +33,25 @@
   "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
   "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Obstacle.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Obstacle.cpp",
   "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Obstacle.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Action/ScoutMove.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Action/ScoutMove.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Action/ScoutMove.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Ants/Ant.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Ant.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Ant.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Ants/Queen.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Queen.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Queen.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Ants/Scout.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Scout.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Scout.cpp"
 }
 ]
