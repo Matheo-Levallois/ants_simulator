@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="Linux-c++"
+	BuildStamp="20261209-1305-Experimental"
+	Name="e105pc15ubuntu"
+	Generator="ctest-3.22.1"
+	CompilerName="/usr/bin/c++"
+	CompilerVersion="11.4.0"
+	OSName="Linux"
+	Hostname="e105pc15ubuntu"
+	OSRelease="6.8.0-149-generic"
+	OSVersion="#149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC "
+	OSPlatform="x86_64"
+	Is64Bits="1"
+	VendorString="GenuineIntel"
+	VendorID="Intel Corporation"
+	FamilyID="6"
+	ModelID="151"
+	ProcessorCacheSize="18432"
+	NumberOfLogicalCPU="12"
+	NumberOfPhysicalCPU="6"
+	TotalVirtualMemory="2047"
+	TotalPhysicalMemory="15681"
+	LogicalProcessorsPerPhysical="2"
+	ProcessorClockFrequency="942.309"
+	>
+	<Testing>
+		<StartDateTime>Dec 09 14:07 CET</StartDateTime>
+		<StartTestTime>1796821625</StartTestTime>
+		<TestList/>
+		<EndDateTime>Dec 09 14:07 CET</EndDateTime>
+		<EndTestTime>1796821625</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

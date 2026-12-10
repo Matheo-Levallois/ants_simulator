@@ -1,6 +1,24 @@
 # fourmis_CPP
 
+##
+Link to create class : https://stackoverflow.com/questions/41087485/how-to-divide-class-in-c-into-hpp-and-cpp-files
 
+
+Le projet utilise SFML 2.5 ou une version ultérieure de SFML 2. Sous Debian ou Ubuntu, installez les dépendances avec :
+
+```sh
+sudo apt install cmake g++ libsfml-dev
+```
+
+Configurez et compilez depuis la racine du dépôt :
+
+```sh
+cmake -S . -B build
+cmake --build build
+./build/fourmis_cpp
+```
+
+La fenêtre affiche le terrain : cases vertes pour le vide, grises pour les obstacles, jaunes pour la nourriture et rouge pour la colonie. Fermez la fenêtre pour quitter.
 
 ## Getting started
 
