@@ -19,7 +19,11 @@ namespace ant {
             virtual int consomeFood();
             void setAction(std::shared_ptr<IAction> action);
             void executeAction(Field& field);
-
+            virtual int getTurnBeforeEvolution();
+            int getLifeTime() const;
+            int getTimeBeforeDeath() const;
+            void incrementLifeTime();
+            
         private: 
             Cell* memory = nullptr;
             int lifeTime;
