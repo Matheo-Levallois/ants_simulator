@@ -527,6 +527,30 @@ main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/main.cpp.s
 .PHONY : main.cpp.s
 
+src/Action/BabyMove.o: src/Action/BabyMove.cpp.o
+.PHONY : src/Action/BabyMove.o
+
+# target to build an object file
+src/Action/BabyMove.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/BabyMove.cpp.o
+.PHONY : src/Action/BabyMove.cpp.o
+
+src/Action/BabyMove.i: src/Action/BabyMove.cpp.i
+.PHONY : src/Action/BabyMove.i
+
+# target to preprocess a source file
+src/Action/BabyMove.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/BabyMove.cpp.i
+.PHONY : src/Action/BabyMove.cpp.i
+
+src/Action/BabyMove.s: src/Action/BabyMove.cpp.s
+.PHONY : src/Action/BabyMove.s
+
+# target to generate assembly for a file
+src/Action/BabyMove.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/BabyMove.cpp.s
+.PHONY : src/Action/BabyMove.cpp.s
+
 src/Action/ScoutMove.o: src/Action/ScoutMove.cpp.o
 .PHONY : src/Action/ScoutMove.o
 
@@ -550,6 +574,54 @@ src/Action/ScoutMove.s: src/Action/ScoutMove.cpp.s
 src/Action/ScoutMove.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/ScoutMove.cpp.s
 .PHONY : src/Action/ScoutMove.cpp.s
+
+src/Action/SoldierMove.o: src/Action/SoldierMove.cpp.o
+.PHONY : src/Action/SoldierMove.o
+
+# target to build an object file
+src/Action/SoldierMove.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/SoldierMove.cpp.o
+.PHONY : src/Action/SoldierMove.cpp.o
+
+src/Action/SoldierMove.i: src/Action/SoldierMove.cpp.i
+.PHONY : src/Action/SoldierMove.i
+
+# target to preprocess a source file
+src/Action/SoldierMove.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/SoldierMove.cpp.i
+.PHONY : src/Action/SoldierMove.cpp.i
+
+src/Action/SoldierMove.s: src/Action/SoldierMove.cpp.s
+.PHONY : src/Action/SoldierMove.s
+
+# target to generate assembly for a file
+src/Action/SoldierMove.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/SoldierMove.cpp.s
+.PHONY : src/Action/SoldierMove.cpp.s
+
+src/Action/WorkerMove.o: src/Action/WorkerMove.cpp.o
+.PHONY : src/Action/WorkerMove.o
+
+# target to build an object file
+src/Action/WorkerMove.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/WorkerMove.cpp.o
+.PHONY : src/Action/WorkerMove.cpp.o
+
+src/Action/WorkerMove.i: src/Action/WorkerMove.cpp.i
+.PHONY : src/Action/WorkerMove.i
+
+# target to preprocess a source file
+src/Action/WorkerMove.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/WorkerMove.cpp.i
+.PHONY : src/Action/WorkerMove.cpp.i
+
+src/Action/WorkerMove.s: src/Action/WorkerMove.cpp.s
+.PHONY : src/Action/WorkerMove.s
+
+# target to generate assembly for a file
+src/Action/WorkerMove.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/WorkerMove.cpp.s
+.PHONY : src/Action/WorkerMove.cpp.s
 
 src/Ants/Ant.o: src/Ants/Ant.cpp.o
 .PHONY : src/Ants/Ant.o
@@ -622,6 +694,54 @@ src/Ants/Scout.s: src/Ants/Scout.cpp.s
 src/Ants/Scout.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Scout.cpp.s
 .PHONY : src/Ants/Scout.cpp.s
+
+src/Ants/Soldier.o: src/Ants/Soldier.cpp.o
+.PHONY : src/Ants/Soldier.o
+
+# target to build an object file
+src/Ants/Soldier.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Soldier.cpp.o
+.PHONY : src/Ants/Soldier.cpp.o
+
+src/Ants/Soldier.i: src/Ants/Soldier.cpp.i
+.PHONY : src/Ants/Soldier.i
+
+# target to preprocess a source file
+src/Ants/Soldier.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Soldier.cpp.i
+.PHONY : src/Ants/Soldier.cpp.i
+
+src/Ants/Soldier.s: src/Ants/Soldier.cpp.s
+.PHONY : src/Ants/Soldier.s
+
+# target to generate assembly for a file
+src/Ants/Soldier.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Soldier.cpp.s
+.PHONY : src/Ants/Soldier.cpp.s
+
+src/Ants/Worker.o: src/Ants/Worker.cpp.o
+.PHONY : src/Ants/Worker.o
+
+# target to build an object file
+src/Ants/Worker.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Worker.cpp.o
+.PHONY : src/Ants/Worker.cpp.o
+
+src/Ants/Worker.i: src/Ants/Worker.cpp.i
+.PHONY : src/Ants/Worker.i
+
+# target to preprocess a source file
+src/Ants/Worker.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Worker.cpp.i
+.PHONY : src/Ants/Worker.cpp.i
+
+src/Ants/Worker.s: src/Ants/Worker.cpp.s
+.PHONY : src/Ants/Worker.s
+
+# target to generate assembly for a file
+src/Ants/Worker.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Worker.cpp.s
+.PHONY : src/Ants/Worker.cpp.s
 
 src/Cell.o: src/Cell.cpp.o
 .PHONY : src/Cell.o
@@ -808,9 +928,18 @@ help:
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
+	@echo "... src/Action/BabyMove.o"
+	@echo "... src/Action/BabyMove.i"
+	@echo "... src/Action/BabyMove.s"
 	@echo "... src/Action/ScoutMove.o"
 	@echo "... src/Action/ScoutMove.i"
 	@echo "... src/Action/ScoutMove.s"
+	@echo "... src/Action/SoldierMove.o"
+	@echo "... src/Action/SoldierMove.i"
+	@echo "... src/Action/SoldierMove.s"
+	@echo "... src/Action/WorkerMove.o"
+	@echo "... src/Action/WorkerMove.i"
+	@echo "... src/Action/WorkerMove.s"
 	@echo "... src/Ants/Ant.o"
 	@echo "... src/Ants/Ant.i"
 	@echo "... src/Ants/Ant.s"
@@ -820,6 +949,12 @@ help:
 	@echo "... src/Ants/Scout.o"
 	@echo "... src/Ants/Scout.i"
 	@echo "... src/Ants/Scout.s"
+	@echo "... src/Ants/Soldier.o"
+	@echo "... src/Ants/Soldier.i"
+	@echo "... src/Ants/Soldier.s"
+	@echo "... src/Ants/Worker.o"
+	@echo "... src/Ants/Worker.i"
+	@echo "... src/Ants/Worker.s"
 	@echo "... src/Cell.o"
 	@echo "... src/Cell.i"
 	@echo "... src/Cell.s"

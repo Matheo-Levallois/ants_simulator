@@ -45,6 +45,7 @@ void Colony::addAnt(std::unique_ptr<ant::Ant> ant) {
         std::cerr << "Error occurred while adding ant to colony: " << e.what() << std::endl;
     }
     if (ant) {
+        ant->setCurrentCell(this);
         ants.push_back(std::move(ant));
     }
 }

@@ -1,8 +1,8 @@
 #include "Action/BabyMove.hpp"
 #include "Ant.hpp"
 #include "Field.hpp"
-#include "../../include/Action/ScoutMove.hpp"
-#include "../../include/Action/WorkerMove.hpp"
+#include "Action/ScoutMove.hpp"
+#include "Action/WorkerMove.hpp"
 
 #include <algorithm>
 

@@ -1,4 +1,4 @@
-#include "../../include/Ant.hpp"
+#include "Ant.hpp"
 #include <stdexcept>
 
 namespace ant {

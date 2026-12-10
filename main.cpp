@@ -8,6 +8,7 @@
 
 #include <memory>
 #include <utility>
+#include <iostream>
 
 namespace {
 
@@ -45,10 +46,12 @@ sf::Color colorForCell(const Cell* cell) {
 int main() {
     int countHours = 0;
     Field field = Field::createField(210, 201);
-    sf::RenderWindow window(
-        sf::VideoMode(804, 840),
-        "Fourmis - scout bleu, colonie rouge, obstacle gris, nourriture jaune"
-    );
+    const int mapWidth = 804;
+    const int panelWidth = 300;
+    const int mapHeight = 840;
+
+    sf::RenderWindow window(sf::VideoMode(mapWidth + panelWidth, mapHeight),"Fourmiliere");
+
     auto scout = std::make_unique<Scout>();
     scout->setCurrentCell(field.getColony());
     scout->setAction(std::make_shared<ScoutMove>());
@@ -61,10 +64,24 @@ int main() {
 
     window.setVerticalSyncEnabled(true);
 
-    const float cellWidth = static_cast<float>(window.getSize().x) / field.getWidth();
-    const float cellHeight = static_cast<float>(window.getSize().y) / field.getHeight();
+    const float cellWidth = static_cast<float>(mapWidth) / field.getWidth();
+    const float cellHeight = static_cast<float>(mapHeight) / field.getHeight();
     sf::RectangleShape cellShape;
     cellShape.setSize(sf::Vector2f(cellWidth - 1.0f, cellHeight - 1.0f));
+
+
+    sf::Font font;
+
+    if (!font.loadFromFile("assets/arial.ttf")) {
+        std::cerr << "Erreur : impossible de charger la police !" << std::endl;
+        return -1;
+    }
+
+    sf::Text infoText;
+    infoText.setFont(font);
+    infoText.setCharacterSize(24);
+    infoText.setFillColor(sf::Color::White);
+    infoText.setPosition(mapWidth + 20, 30);
 
     while (window.isOpen()) {
         sf::Event event;
@@ -80,6 +97,7 @@ int main() {
         countHours++;
         if (countHours == 24) {
             field.updatePheromones();
+            field.getColony()->addAnt(std::move(queen->createAnt()));
             field.getColony()->addAnt(std::move(queen->createAnt()));
             countHours = 0;
 
@@ -109,9 +127,24 @@ int main() {
                 cellShape.setFillColor(sf::Color(60, 170, 255));
                 window.draw(cellShape);
             }
-
-
         }
+
+        // Fond du panneau
+        sf::RectangleShape panel(sf::Vector2f(panelWidth, mapHeight));
+        panel.setPosition(mapWidth, 0);
+        panel.setFillColor(sf::Color(45, 45, 45));
+        window.draw(panel);
+
+        // Informations
+        std::string info =
+            "SIMULATION\n"
+            "--------------------\n\n"
+            "Heures : " + std::to_string(countHours) + "\n\n"
+            "Fourmis : " +
+            std::to_string(field.getColony()->getAnts().size()) + "\n\n";
+
+        infoText.setString(info);
+        window.draw(infoText);
 
         
 

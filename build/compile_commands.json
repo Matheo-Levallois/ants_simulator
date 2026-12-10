@@ -41,6 +41,21 @@
 },
 {
   "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Action/SoldierMove.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Action/SoldierMove.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Action/SoldierMove.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Action/WorkerMove.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Action/WorkerMove.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Action/WorkerMove.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Action/BabyMove.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Action/BabyMove.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Action/BabyMove.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
   "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Ants/Ant.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Ant.cpp",
   "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Ant.cpp"
 },
@@ -53,5 +68,15 @@
   "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
   "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Ants/Scout.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Scout.cpp",
   "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Scout.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Ants/Soldier.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Soldier.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Soldier.cpp"
+},
+{
+  "directory": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build",
+  "command": "/usr/bin/c++  -I/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include -g -o CMakeFiles/fourmis_cpp.dir/src/Ants/Worker.cpp.o -c /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Worker.cpp",
+  "file": "/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Worker.cpp"
 }
 ]

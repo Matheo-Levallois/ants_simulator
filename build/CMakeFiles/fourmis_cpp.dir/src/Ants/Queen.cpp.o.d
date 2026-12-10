@@ -1,10 +1,10 @@
 CMakeFiles/fourmis_cpp.dir/src/Ants/Queen.cpp.o: \
  /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/Queen.cpp \
  /usr/include/stdc-predef.h \
- /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/../../include/Ants/queen.hpp \
- /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/../../include/Ants/../Ant.hpp \
- /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/../../include/Ants/../Cell.hpp \
- /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/../../include/Ants/.././IAction.hpp \
+ /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include/Ants/queen.hpp \
+ /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include/Ants/../Ant.hpp \
+ /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include/Ants/../Cell.hpp \
+ /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include/Ants/../Action/IAction.hpp \
  /usr/include/c++/11/memory /usr/include/c++/11/bits/stl_algobase.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/11/bits/os_defines.h \
@@ -120,9 +120,9 @@ CMakeFiles/fourmis_cpp.dir/src/Ants/Queen.cpp.o: \
  /usr/include/c++/11/backward/auto_ptr.h \
  /usr/include/c++/11/pstl/glue_memory_defs.h \
  /usr/include/c++/11/pstl/execution_defs.h \
- /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/../../include/Ants/Scout.hpp \
- /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/../../include/Ants/Soldier.hpp \
- /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/src/Ants/../../include/Ants/Worker.hpp \
+ /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include/Ants/Scout.hpp \
+ /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include/Ants/Soldier.hpp \
+ /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include/Ants/Worker.hpp \
  /usr/include/c++/11/cstdlib /usr/include/stdlib.h \
  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \

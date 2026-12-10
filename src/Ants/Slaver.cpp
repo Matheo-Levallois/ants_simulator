@@ -1,4 +1,4 @@
-#include "../../include/Ant.hpp"
+#include "Ant.hpp"
 
 class Slaver : public ant::Ant {
 public:

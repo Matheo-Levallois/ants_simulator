@@ -1,7 +1,7 @@
-#include "../../include/Ants/queen.hpp"
-#include "../../include/Ants/Scout.hpp"
-#include "../../include/Ants/Soldier.hpp"
-#include "../../include/Ants/Worker.hpp"
+#include "Ants/queen.hpp"
+#include "Ants/Scout.hpp"
+#include "Ants/Soldier.hpp"
+#include "Ants/Worker.hpp"
 
 #include <cstdlib>
 #include <memory>
