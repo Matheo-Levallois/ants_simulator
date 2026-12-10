@@ -8,4 +8,5 @@ public:
     void move() override;
     void returnToNest() override;
     void attack();
+    int getTurnBeforeEvolution() override;
 };

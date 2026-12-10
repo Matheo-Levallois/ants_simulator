@@ -36,6 +36,23 @@ namespace ant {
             throw std::logic_error("Ant has no current action");
         }
         action->execute(field, *this);
+        this->incrementLifeTime();
+    }
+
+    int ant::Ant::getLifeTime() const {
+        return this->lifeTime;
+    }
+
+    int ant::Ant::getTimeBeforeDeath() const {
+        return this->TimeBeforeDeath;
+    }
+
+    void ant::Ant::incrementLifeTime() {
+        this->lifeTime++;
+    }
+
+    int ant::Ant::getTurnBeforeEvolution() {
+        return 0;
     }
 
 }

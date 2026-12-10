@@ -7,7 +7,7 @@
 void ScoutMove::execute(Field& field, ant::Ant& ant) {
     auto neighborCell = field.getNeighbors8(ant.getCurrentCell()->getX(), ant.getCurrentCell()->getY());
     std::sort(neighborCell.begin(), neighborCell.end(), [](Cell* a, Cell* b) {
-        return a->isExplored() < b->isExplored();
+        return a->getPheromones() < b->getPheromones();
     });
     Cell* targetCell = nullptr; 
     for(const auto& n: neighborCell){
