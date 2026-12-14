@@ -3,6 +3,8 @@
 #include "Field.hpp"
 
 #include <algorithm>
+#include <iostream>
+
 
 void WorkerMove::execute(Field& field, ant::Ant& ant) {
     auto neighborCell = field.getNeighbors8(ant.getCurrentCell()->getX(), ant.getCurrentCell()->getY());
@@ -16,5 +18,7 @@ void WorkerMove::execute(Field& field, ant::Ant& ant) {
             break;
         }
     }
-    field.moveAnt(ant.getCurrentCell(), targetCell, ant);
+    if (targetCell) {
+        field.moveAnt(ant.getCurrentCell(), targetCell, ant);
+    }
 }

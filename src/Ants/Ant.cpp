@@ -1,8 +1,10 @@
 #include "Ant.hpp"
 #include <stdexcept>
+#include <iostream>
+#include "Colony.hpp"
 
 namespace ant {
-    ant::Ant::Ant() : Ant(100, 10) {}
+    ant::Ant::Ant() : Ant(0, 10) {}
 
     ant::Ant::Ant(int lifeTime, int TimeBeforeDeath)
         : lifeTime(lifeTime), TimeBeforeDeath(TimeBeforeDeath) {}
@@ -19,8 +21,8 @@ namespace ant {
         this->currentCell = cell;
     }
 
-    int ant::Ant::consomeFood() {
-        return 0;
+    bool ant::Ant::consumeFood(Colony* colony) {
+        return colony && colony->consumeFood(0.001);
     }
 
     void ant::Ant::setAction(std::shared_ptr<IAction> action) {

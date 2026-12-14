@@ -283,8 +283,8 @@ void Field::moveAnt(Cell* sourceCell, Cell* targetCell, ant::Ant& ant) {
     if (!sourceCell || !targetCell) {
         throw std::invalid_argument("Source or target cell is null");
     }
-    if (!sourceCell->isAccessible() || !targetCell->isAccessible()) {
-        throw std::invalid_argument("Source or target cell is not accessible");
+    if (!targetCell->isAccessible()) {
+        throw std::invalid_argument("Target cell is not accessible");
     }
     if (sourceCell->getAntCount() <= 0) {
         throw std::logic_error("No ants in the source cell to move");

@@ -4,6 +4,9 @@
 #include "Food.hpp"
 #include "Colony.hpp"
 #include "Ant.hpp"
+#include "Action/ScoutMove.hpp"
+#include "Action/SoldierMove.hpp"
+#include "Field.hpp"
 
 #include <cassert>
 #include <cmath>

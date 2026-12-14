@@ -123,8 +123,11 @@ CMakeFiles/fourmis_cpp.dir/src/Ants/Queen.cpp.o: \
  /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include/Ants/Scout.hpp \
  /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include/Ants/Soldier.hpp \
  /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include/Ants/Worker.hpp \
- /usr/include/c++/11/cstdlib /usr/include/stdlib.h \
- /usr/include/x86_64-linux-gnu/bits/waitflags.h \
+ /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/include/Colony.hpp \
+ /usr/include/c++/11/vector /usr/include/c++/11/bits/stl_vector.h \
+ /usr/include/c++/11/bits/stl_bvector.h \
+ /usr/include/c++/11/bits/vector.tcc /usr/include/c++/11/cstdlib \
+ /usr/include/stdlib.h /usr/include/x86_64-linux-gnu/bits/waitflags.h \
  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
  /usr/include/x86_64-linux-gnu/sys/types.h /usr/include/endian.h \
  /usr/include/x86_64-linux-gnu/bits/byteswap.h \
