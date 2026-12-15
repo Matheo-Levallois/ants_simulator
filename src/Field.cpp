@@ -9,6 +9,23 @@
 #include <stdexcept>
 #include <iostream>
 
+namespace {
+class ColonyExtension final : public Cell {
+public:
+    ColonyExtension(int x, int y) : Cell(x, y, 100) {
+        explored = true;
+    }
+
+    bool isAccessible() const override {
+        return antCount < maxAnts;
+    }
+
+    char getSymbol() const override {
+        return 'C';
+    }
+};
+}
+
 Field::Field(int width, int height)
     : width(width), height(height), colony(nullptr), randomNumber(std::random_device{}()) {
 
@@ -27,6 +44,7 @@ Field::Field(int width, int height)
     auto col = std::make_unique<Colony>(colony_x, colony_y, 2.0);
     colony = col.get();
     grid[colony_y][colony_x] = std::move(col);
+    colonyCells.push_back(colony);
 }
 
 Field Field::createField(int width, int height) {
@@ -57,6 +75,57 @@ Cell* Field::getCell(int x, int y) const {
 
 Colony* Field::getColony() const {
     return colony;
+}
+
+Cell* Field::getAvailableColonyCell() const {
+    Cell* leastOccupied = nullptr;
+    for (Cell* cell : colonyCells) {
+        if (cell->isAccessible() &&
+            (!leastOccupied || cell->getAntCount() < leastOccupied->getAntCount())) {
+            leastOccupied = cell;
+        }
+    }
+    return leastOccupied;
+}
+
+bool Field::isColonyCell(const Cell* cell) const {
+    return std::find(colonyCells.begin(), colonyCells.end(), cell) != colonyCells.end();
+}
+
+bool Field::expandColonyIfNeeded() {
+    int occupiedSlots = 0;
+    int totalCapacity = 0;
+    for (const Cell* cell : colonyCells) {
+        occupiedSlots += cell->getAntCount();
+        totalCapacity += cell->getMaxAnts();
+    }
+
+    if (occupiedSlots * 2 <= totalCapacity) {
+        return false;
+    }
+
+    Cell* expansionSite = nullptr;
+    for (Cell* colonyCell : colonyCells) {
+        for (Cell* neighbor : getNeighbors8(colonyCell->getX(), colonyCell->getY())) {
+            if (dynamic_cast<Empty*>(neighbor) && neighbor->getAntCount() == 0) {
+                expansionSite = neighbor;
+                break;
+            }
+        }
+        if (expansionSite) {
+            break;
+        }
+    }
+
+    if (!expansionSite) {
+        return false;
+    }
+
+    const int x = expansionSite->getX();
+    const int y = expansionSite->getY();
+    grid[y][x] = std::make_unique<ColonyExtension>(x, y);
+    colonyCells.push_back(grid[y][x].get());
+    return true;
 }
 
 bool Field::isEmptyCell(int x, int y) const {

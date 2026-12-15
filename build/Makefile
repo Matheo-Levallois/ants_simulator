@@ -503,6 +503,19 @@ ContinuousSubmit/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousSubmit.dir/build.make CMakeFiles/ContinuousSubmit.dir/build
 .PHONY : ContinuousSubmit/fast
 
+#=============================================================================
+# Target rules for targets named test_cells
+
+# Build rule for target.
+test_cells: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_cells
+.PHONY : test_cells
+
+# fast build rule for target.
+test_cells/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/build
+.PHONY : test_cells/fast
+
 main.o: main.cpp.o
 .PHONY : main.o
 
@@ -550,6 +563,30 @@ src/Action/BabyMove.s: src/Action/BabyMove.cpp.s
 src/Action/BabyMove.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/BabyMove.cpp.s
 .PHONY : src/Action/BabyMove.cpp.s
+
+src/Action/ReturnToNest.o: src/Action/ReturnToNest.cpp.o
+.PHONY : src/Action/ReturnToNest.o
+
+# target to build an object file
+src/Action/ReturnToNest.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/ReturnToNest.cpp.o
+.PHONY : src/Action/ReturnToNest.cpp.o
+
+src/Action/ReturnToNest.i: src/Action/ReturnToNest.cpp.i
+.PHONY : src/Action/ReturnToNest.i
+
+# target to preprocess a source file
+src/Action/ReturnToNest.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/ReturnToNest.cpp.i
+.PHONY : src/Action/ReturnToNest.cpp.i
+
+src/Action/ReturnToNest.s: src/Action/ReturnToNest.cpp.s
+.PHONY : src/Action/ReturnToNest.s
+
+# target to generate assembly for a file
+src/Action/ReturnToNest.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Action/ReturnToNest.cpp.s
+.PHONY : src/Action/ReturnToNest.cpp.s
 
 src/Action/ScoutMove.o: src/Action/ScoutMove.cpp.o
 .PHONY : src/Action/ScoutMove.o
@@ -629,6 +666,7 @@ src/Ants/Ant.o: src/Ants/Ant.cpp.o
 # target to build an object file
 src/Ants/Ant.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Ant.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Ants/Ant.cpp.o
 .PHONY : src/Ants/Ant.cpp.o
 
 src/Ants/Ant.i: src/Ants/Ant.cpp.i
@@ -637,6 +675,7 @@ src/Ants/Ant.i: src/Ants/Ant.cpp.i
 # target to preprocess a source file
 src/Ants/Ant.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Ant.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Ants/Ant.cpp.i
 .PHONY : src/Ants/Ant.cpp.i
 
 src/Ants/Ant.s: src/Ants/Ant.cpp.s
@@ -645,6 +684,7 @@ src/Ants/Ant.s: src/Ants/Ant.cpp.s
 # target to generate assembly for a file
 src/Ants/Ant.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Ants/Ant.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Ants/Ant.cpp.s
 .PHONY : src/Ants/Ant.cpp.s
 
 src/Ants/Queen.o: src/Ants/Queen.cpp.o
@@ -749,6 +789,7 @@ src/Cell.o: src/Cell.cpp.o
 # target to build an object file
 src/Cell.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Cell.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Cell.cpp.o
 .PHONY : src/Cell.cpp.o
 
 src/Cell.i: src/Cell.cpp.i
@@ -757,6 +798,7 @@ src/Cell.i: src/Cell.cpp.i
 # target to preprocess a source file
 src/Cell.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Cell.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Cell.cpp.i
 .PHONY : src/Cell.cpp.i
 
 src/Cell.s: src/Cell.cpp.s
@@ -765,6 +807,7 @@ src/Cell.s: src/Cell.cpp.s
 # target to generate assembly for a file
 src/Cell.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Cell.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Cell.cpp.s
 .PHONY : src/Cell.cpp.s
 
 src/Colony.o: src/Colony.cpp.o
@@ -773,6 +816,7 @@ src/Colony.o: src/Colony.cpp.o
 # target to build an object file
 src/Colony.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Colony.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Colony.cpp.o
 .PHONY : src/Colony.cpp.o
 
 src/Colony.i: src/Colony.cpp.i
@@ -781,6 +825,7 @@ src/Colony.i: src/Colony.cpp.i
 # target to preprocess a source file
 src/Colony.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Colony.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Colony.cpp.i
 .PHONY : src/Colony.cpp.i
 
 src/Colony.s: src/Colony.cpp.s
@@ -789,6 +834,7 @@ src/Colony.s: src/Colony.cpp.s
 # target to generate assembly for a file
 src/Colony.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Colony.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Colony.cpp.s
 .PHONY : src/Colony.cpp.s
 
 src/Empty.o: src/Empty.cpp.o
@@ -797,6 +843,7 @@ src/Empty.o: src/Empty.cpp.o
 # target to build an object file
 src/Empty.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Empty.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Empty.cpp.o
 .PHONY : src/Empty.cpp.o
 
 src/Empty.i: src/Empty.cpp.i
@@ -805,6 +852,7 @@ src/Empty.i: src/Empty.cpp.i
 # target to preprocess a source file
 src/Empty.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Empty.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Empty.cpp.i
 .PHONY : src/Empty.cpp.i
 
 src/Empty.s: src/Empty.cpp.s
@@ -813,6 +861,7 @@ src/Empty.s: src/Empty.cpp.s
 # target to generate assembly for a file
 src/Empty.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Empty.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Empty.cpp.s
 .PHONY : src/Empty.cpp.s
 
 src/Field.o: src/Field.cpp.o
@@ -821,6 +870,7 @@ src/Field.o: src/Field.cpp.o
 # target to build an object file
 src/Field.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Field.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Field.cpp.o
 .PHONY : src/Field.cpp.o
 
 src/Field.i: src/Field.cpp.i
@@ -829,6 +879,7 @@ src/Field.i: src/Field.cpp.i
 # target to preprocess a source file
 src/Field.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Field.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Field.cpp.i
 .PHONY : src/Field.cpp.i
 
 src/Field.s: src/Field.cpp.s
@@ -837,6 +888,7 @@ src/Field.s: src/Field.cpp.s
 # target to generate assembly for a file
 src/Field.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Field.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Field.cpp.s
 .PHONY : src/Field.cpp.s
 
 src/Food.o: src/Food.cpp.o
@@ -845,6 +897,7 @@ src/Food.o: src/Food.cpp.o
 # target to build an object file
 src/Food.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Food.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Food.cpp.o
 .PHONY : src/Food.cpp.o
 
 src/Food.i: src/Food.cpp.i
@@ -853,6 +906,7 @@ src/Food.i: src/Food.cpp.i
 # target to preprocess a source file
 src/Food.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Food.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Food.cpp.i
 .PHONY : src/Food.cpp.i
 
 src/Food.s: src/Food.cpp.s
@@ -861,6 +915,7 @@ src/Food.s: src/Food.cpp.s
 # target to generate assembly for a file
 src/Food.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Food.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Food.cpp.s
 .PHONY : src/Food.cpp.s
 
 src/Obstacle.o: src/Obstacle.cpp.o
@@ -869,6 +924,7 @@ src/Obstacle.o: src/Obstacle.cpp.o
 # target to build an object file
 src/Obstacle.cpp.o:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Obstacle.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Obstacle.cpp.o
 .PHONY : src/Obstacle.cpp.o
 
 src/Obstacle.i: src/Obstacle.cpp.i
@@ -877,6 +933,7 @@ src/Obstacle.i: src/Obstacle.cpp.i
 # target to preprocess a source file
 src/Obstacle.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Obstacle.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Obstacle.cpp.i
 .PHONY : src/Obstacle.cpp.i
 
 src/Obstacle.s: src/Obstacle.cpp.s
@@ -885,7 +942,32 @@ src/Obstacle.s: src/Obstacle.cpp.s
 # target to generate assembly for a file
 src/Obstacle.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/src/Obstacle.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/src/Obstacle.cpp.s
 .PHONY : src/Obstacle.cpp.s
+
+test/test_cells.o: test/test_cells.cpp.o
+.PHONY : test/test_cells.o
+
+# target to build an object file
+test/test_cells.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/test/test_cells.cpp.o
+.PHONY : test/test_cells.cpp.o
+
+test/test_cells.i: test/test_cells.cpp.i
+.PHONY : test/test_cells.i
+
+# target to preprocess a source file
+test/test_cells.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/test/test_cells.cpp.i
+.PHONY : test/test_cells.cpp.i
+
+test/test_cells.s: test/test_cells.cpp.s
+.PHONY : test/test_cells.s
+
+# target to generate assembly for a file
+test/test_cells.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/test/test_cells.cpp.s
+.PHONY : test/test_cells.cpp.s
 
 # Help Target
 help:
@@ -925,12 +1007,16 @@ help:
 	@echo "... NightlyTest"
 	@echo "... NightlyUpdate"
 	@echo "... fourmis_cpp"
+	@echo "... test_cells"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
 	@echo "... src/Action/BabyMove.o"
 	@echo "... src/Action/BabyMove.i"
 	@echo "... src/Action/BabyMove.s"
+	@echo "... src/Action/ReturnToNest.o"
+	@echo "... src/Action/ReturnToNest.i"
+	@echo "... src/Action/ReturnToNest.s"
 	@echo "... src/Action/ScoutMove.o"
 	@echo "... src/Action/ScoutMove.i"
 	@echo "... src/Action/ScoutMove.s"
@@ -973,6 +1059,9 @@ help:
 	@echo "... src/Obstacle.o"
 	@echo "... src/Obstacle.i"
 	@echo "... src/Obstacle.s"
+	@echo "... test/test_cells.o"
+	@echo "... test/test_cells.i"
+	@echo "... test/test_cells.s"
 .PHONY : help
 
 

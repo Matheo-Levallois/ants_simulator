@@ -4,6 +4,7 @@
 #include "include/Ants/Scout.hpp"
 #include "include/Ants/queen.hpp"
 #include "include/Cell.hpp"
+#include "include/Food.hpp"
 #include "include/Field.hpp"
 #include "include/Food.hpp"
 
@@ -26,7 +27,12 @@ constexpr int antLifespanHours = 2 * hoursPerYear;
 constexpr int queenLifespanHours = 10 * hoursPerYear;
 
 sf::Color colorForCell(const Cell* cell) {
-    switch (cell->getSymbol()) {
+    if (const auto* food = dynamic_cast<const Food*>(cell); food && food->isDepleted()) {
+        return sf::Color::White;
+    }
+
+    char symbol = cell->getSymbol();
+    switch (symbol) {
         case 'C':
             return sf::Color(190, 55, 55);
         case '#':
@@ -229,6 +235,10 @@ int main() {
         }
 
         ++totalHours;
+        field.expandColonyIfNeeded();
+
+        
+        //scout->executeAction(field);
 
         // La reine cesse de produire des fourmis apres dix ans.
         if (totalHours >= queenLifespanHours) {
@@ -239,10 +249,17 @@ int main() {
         if (totalHours % hoursPerDay == 0) {
             feedColonyDaily(*colony, queen);
             field.updatePheromones();
-            if (queen) {
-                colony->addAnt(queen->createAnt(colony));
-                colony->addAnt(queen->createAnt(colony));
+            Colony* colony = field.getColony();
+            if (Cell* spawnCell = field.getAvailableColonyCell()) {
+                colony->addAnt(queen->createAnt(spawnCell));
+                colony->addAnt(queen->createAnt(spawnCell));
             }
+
+        }
+        
+        for (auto& ant : field.getColony()->getAnts()) {
+            ant->executeAction(field);
+
         }
 
         // Les fourmis meurent apres deux ans et les ressources visitees sont comptabilisees.

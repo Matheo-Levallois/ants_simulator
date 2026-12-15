@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/fourmis_cpp.dir/main.cpp.o.d"
   "CMakeFiles/fourmis_cpp.dir/src/Action/BabyMove.cpp.o"
   "CMakeFiles/fourmis_cpp.dir/src/Action/BabyMove.cpp.o.d"
+  "CMakeFiles/fourmis_cpp.dir/src/Action/ReturnToNest.cpp.o"
+  "CMakeFiles/fourmis_cpp.dir/src/Action/ReturnToNest.cpp.o.d"
   "CMakeFiles/fourmis_cpp.dir/src/Action/ScoutMove.cpp.o"
   "CMakeFiles/fourmis_cpp.dir/src/Action/ScoutMove.cpp.o.d"
   "CMakeFiles/fourmis_cpp.dir/src/Action/SoldierMove.cpp.o"

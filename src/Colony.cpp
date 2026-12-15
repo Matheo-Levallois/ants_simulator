@@ -35,14 +35,14 @@ bool Colony::consumeFood(double amount) {
     return true;
 }
 
-void Colony::addAnt(std::unique_ptr<ant::Ant> ant) {
-    if (!ant) {
-        return;
+bool Colony::addAnt(std::unique_ptr<ant::Ant> ant) {
+    if (!ant || !ant->getCurrentCell() || !ant->getCurrentCell()->isAccessible()) {
+        return false;
     }
 
+    ant->getCurrentCell()->incrementAnts();
     ants.push_back(std::move(ant));
-    ants.back()->setCurrentCell(this);
-    ++antCount;
+    return true;
 }
 
 std::vector<std::unique_ptr<ant::Ant>>& Colony::getAnts() {

@@ -318,6 +318,7 @@ CMakeFiles/fourmis_cpp.dir/main.cpp.o: ../main.cpp \
   /usr/include/c++/11/backward/auto_ptr.h \
   /usr/include/c++/11/pstl/glue_memory_defs.h \
   ../include/Ants/queen.hpp \
+  ../include/Food.hpp \
   ../include/Field.hpp \
   ../include/Colony.hpp \
   ../include/Ant.hpp \
@@ -353,10 +354,13 @@ CMakeFiles/fourmis_cpp.dir/main.cpp.o: ../main.cpp \
   /usr/include/c++/11/numeric \
   /usr/include/c++/11/bits/stl_numeric.h \
   /usr/include/c++/11/pstl/glue_numeric_defs.h \
-  ../include/Food.hpp \
   /usr/include/c++/11/iostream \
   /usr/include/c++/11/istream \
   /usr/include/c++/11/bits/istream.tcc \
+  /usr/include/c++/11/iomanip \
+  /usr/include/c++/11/bits/quoted_string.h \
+  /usr/include/c++/11/sstream \
+  /usr/include/c++/11/bits/sstream.tcc \
   /usr/include/c++/11/unordered_set \
   /usr/include/c++/11/bits/unordered_set.h
 
@@ -1140,6 +1144,7 @@ CMakeFiles/fourmis_cpp.dir/src/Action/WorkerMove.cpp.o: ../src/Action/WorkerMove
   /usr/include/stdc-predef.h \
   ../include/Action/WorkerMove.hpp \
   ../include/Action/IAction.hpp \
+  ../include/Action/ReturnToNest.hpp \
   ../include/Ant.hpp \
   ../include/Cell.hpp \
   ../include/Action/IAction.hpp \
@@ -1275,6 +1280,8 @@ CMakeFiles/fourmis_cpp.dir/src/Action/WorkerMove.cpp.o: ../src/Action/WorkerMove
   /usr/include/c++/11/backward/auto_ptr.h \
   /usr/include/c++/11/pstl/glue_memory_defs.h \
   /usr/include/c++/11/pstl/execution_defs.h \
+  ../include/Ants/Worker.hpp \
+  ../include/Ant.hpp \
   ../include/Field.hpp \
   ../include/Colony.hpp \
   /usr/include/c++/11/vector \
@@ -1362,20 +1369,7 @@ CMakeFiles/fourmis_cpp.dir/src/Action/WorkerMove.cpp.o: ../src/Action/WorkerMove
   /usr/include/c++/11/numeric \
   /usr/include/c++/11/bits/stl_numeric.h \
   /usr/include/c++/11/pstl/glue_numeric_defs.h \
-  /usr/include/c++/11/algorithm \
-  /usr/include/c++/11/bits/stl_algo.h \
-  /usr/include/c++/11/bits/algorithmfwd.h \
-  /usr/include/c++/11/bits/stl_heap.h \
-  /usr/include/c++/11/pstl/glue_algorithm_defs.h \
-  /usr/include/c++/11/functional \
-  /usr/include/c++/11/bits/std_function.h \
-  /usr/include/c++/11/unordered_map \
-  /usr/include/c++/11/bits/hashtable.h \
-  /usr/include/c++/11/bits/hashtable_policy.h \
-  /usr/include/c++/11/bits/enable_special_members.h \
-  /usr/include/c++/11/bits/node_handle.h \
-  /usr/include/c++/11/bits/unordered_map.h \
-  /usr/include/c++/11/bits/erase_if.h \
+  ../include/Food.hpp \
   /usr/include/c++/11/iostream \
   /usr/include/c++/11/ostream \
   /usr/include/c++/11/ios \
@@ -1608,7 +1602,12 @@ CMakeFiles/fourmis_cpp.dir/src/Ants/Ant.cpp.o: ../src/Ants/Ant.cpp \
   /usr/include/c++/11/bits/basic_ios.tcc \
   /usr/include/c++/11/bits/ostream.tcc \
   /usr/include/c++/11/istream \
-  /usr/include/c++/11/bits/istream.tcc
+  /usr/include/c++/11/bits/istream.tcc \
+  ../include/Colony.hpp \
+  /usr/include/c++/11/vector \
+  /usr/include/c++/11/bits/stl_vector.h \
+  /usr/include/c++/11/bits/stl_bvector.h \
+  /usr/include/c++/11/bits/vector.tcc
 
 CMakeFiles/fourmis_cpp.dir/src/Ants/Queen.cpp.o: ../src/Ants/Queen.cpp \
   /usr/include/stdc-predef.h \
@@ -1751,6 +1750,11 @@ CMakeFiles/fourmis_cpp.dir/src/Ants/Queen.cpp.o: ../src/Ants/Queen.cpp \
   ../include/Ants/Scout.hpp \
   ../include/Ants/Soldier.hpp \
   ../include/Ants/Worker.hpp \
+  ../include/Colony.hpp \
+  /usr/include/c++/11/vector \
+  /usr/include/c++/11/bits/stl_vector.h \
+  /usr/include/c++/11/bits/stl_bvector.h \
+  /usr/include/c++/11/bits/vector.tcc \
   /usr/include/c++/11/cstdlib \
   /usr/include/stdlib.h \
   /usr/include/x86_64-linux-gnu/bits/waitflags.h \
@@ -2883,9 +2887,11 @@ CMakeFiles/fourmis_cpp.dir/src/Obstacle.cpp.o: ../src/Obstacle.cpp \
 
 ../src/Ants/Scout.cpp:
 
+../include/Ants/Soldier.hpp:
+
 ../include/Ants/Worker.hpp:
 
-../include/Ants/Soldier.hpp:
+../include/Action/ReturnToNest.hpp:
 
 ../src/Action/WorkerMove.cpp:
 
@@ -2898,6 +2904,10 @@ CMakeFiles/fourmis_cpp.dir/src/Obstacle.cpp.o: ../src/Obstacle.cpp \
 ../src/Action/BabyMove.cpp:
 
 /usr/include/c++/11/bits/unordered_set.h:
+
+/usr/include/c++/11/sstream:
+
+/usr/include/c++/11/bits/quoted_string.h:
 
 /usr/include/c++/11/bits/istream.tcc:
 
@@ -3105,6 +3115,8 @@ CMakeFiles/fourmis_cpp.dir/src/Obstacle.cpp.o: ../src/Obstacle.cpp \
 
 /usr/include/x86_64-linux-gnu/sys/select.h:
 
+/usr/include/c++/11/iomanip:
+
 /usr/include/c++/11/cctype:
 
 /usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
@@ -3132,6 +3144,8 @@ CMakeFiles/fourmis_cpp.dir/src/Obstacle.cpp.o: ../src/Obstacle.cpp \
 /usr/include/c++/11/bits/ostream.tcc:
 
 /usr/include/SFML/System/Thread.hpp:
+
+/usr/include/c++/11/bits/sstream.tcc:
 
 /usr/include/c++/11/new:
 

@@ -64,6 +64,7 @@ CMAKE_BINARY_DIR = /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/b
 
 # The main recursive "all" target.
 all: CMakeFiles/fourmis_cpp.dir/all
+all: CMakeFiles/test_cells.dir/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
@@ -100,6 +101,7 @@ clean: CMakeFiles/ContinuousTest.dir/clean
 clean: CMakeFiles/ContinuousCoverage.dir/clean
 clean: CMakeFiles/ContinuousMemCheck.dir/clean
 clean: CMakeFiles/ContinuousSubmit.dir/clean
+clean: CMakeFiles/test_cells.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -109,12 +111,12 @@ clean: CMakeFiles/ContinuousSubmit.dir/clean
 CMakeFiles/fourmis_cpp.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/fourmis_cpp.dir/build.make CMakeFiles/fourmis_cpp.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 "Built target fourmis_cpp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build/CMakeFiles --progress-num=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18 "Built target fourmis_cpp"
 .PHONY : CMakeFiles/fourmis_cpp.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/fourmis_cpp.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build/CMakeFiles 17
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build/CMakeFiles 18
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/fourmis_cpp.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build/CMakeFiles 0
 .PHONY : CMakeFiles/fourmis_cpp.dir/rule
@@ -855,6 +857,32 @@ ContinuousSubmit: CMakeFiles/ContinuousSubmit.dir/rule
 CMakeFiles/ContinuousSubmit.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ContinuousSubmit.dir/build.make CMakeFiles/ContinuousSubmit.dir/clean
 .PHONY : CMakeFiles/ContinuousSubmit.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/test_cells.dir
+
+# All Build rule for target.
+CMakeFiles/test_cells.dir/all:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build/CMakeFiles --progress-num=19,20,21,22,23,24,25,26,27 "Built target test_cells"
+.PHONY : CMakeFiles/test_cells.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/test_cells.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build/CMakeFiles 9
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/test_cells.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/le-gohebel/Documents/2A/programmation_cpp/fourmis_cpp/build/CMakeFiles 0
+.PHONY : CMakeFiles/test_cells.dir/rule
+
+# Convenience name for target.
+test_cells: CMakeFiles/test_cells.dir/rule
+.PHONY : test_cells
+
+# clean rule for target.
+CMakeFiles/test_cells.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_cells.dir/build.make CMakeFiles/test_cells.dir/clean
+.PHONY : CMakeFiles/test_cells.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.
