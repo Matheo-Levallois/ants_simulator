@@ -14,5 +14,7 @@ void SoldierMove::execute(Field& field, ant::Ant& ant) {
         targetCell = neighborCell[targetIndex];
     }
     
-    field.moveAnt(ant.getCurrentCell(), targetCell, ant);
+    if(targetCell) {
+        field.moveAnt(ant.getCurrentCell(), targetCell, ant);
+    }
 }

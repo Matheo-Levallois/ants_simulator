@@ -4,6 +4,7 @@
 #include "include/Ants/Scout.hpp"
 #include "include/Ants/queen.hpp"
 #include "include/Cell.hpp"
+#include "include/Food.hpp"
 #include "include/Field.hpp"
 
 #include <memory>
@@ -12,6 +13,10 @@
 namespace {
 
 sf::Color colorForCell(const Cell* cell) {
+    if (const auto* food = dynamic_cast<const Food*>(cell); food && food->isDepleted()) {
+        return sf::Color::White;
+    }
+
     char symbol = cell->getSymbol();
     switch (symbol) {
         case 'C':
@@ -74,13 +79,18 @@ int main() {
             }
         }
 
+        field.expandColonyIfNeeded();
+
         
         //scout->executeAction(field);
 
         countHours++;
         if (countHours == 24) {
             field.updatePheromones();
-            field.getColony()->addAnt(std::move(queen->createAnt(queen->getCurrentCell())));
+            Colony* colony = field.getColony();
+            if (Cell* spawnCell = field.getAvailableColonyCell()) {
+                colony->addAnt(queen->createAnt(spawnCell));
+            }
             countHours = 0;
 
         }

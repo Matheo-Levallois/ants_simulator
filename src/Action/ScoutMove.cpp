@@ -15,6 +15,9 @@ void ScoutMove::execute(Field& field, ant::Ant& ant) {
         targetCell = neighborCell[rand];
     }
     
-    field.moveAnt(ant.getCurrentCell(), targetCell, ant);
-    targetCell->setExplored(true);
+    if(targetCell) {
+        field.moveAnt(ant.getCurrentCell(), targetCell, ant);
+        targetCell->setExplored(true);
+    }
+    
 }

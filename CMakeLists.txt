@@ -13,6 +13,7 @@ add_executable(fourmis_cpp
     src/Obstacle.cpp
     src/Action/ScoutMove.cpp
     src/Action/WorkerMove.cpp
+    src/Action/ReturnToNest.cpp
     src/Action/SoldierMove.cpp
     src/Action/BabyMove.cpp
     src/Ants/Ant.cpp
@@ -27,4 +28,18 @@ target_link_libraries(fourmis_cpp PRIVATE sfml-graphics sfml-window sfml-system)
 
 include(CTest)
 enable_testing()
+
+add_executable(test_cells
+    test/test_cells.cpp
+    src/Cell.cpp
+    src/Colony.cpp
+    src/Empty.cpp
+    src/Field.cpp
+    src/Food.cpp
+    src/Obstacle.cpp
+    src/Ants/Ant.cpp
+)
+target_include_directories(test_cells PRIVATE include)
+target_compile_features(test_cells PRIVATE cxx_std_17)
+add_test(NAME cell_tests COMMAND test_cells)
 
