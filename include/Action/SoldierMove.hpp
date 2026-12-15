@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../IAction.hpp"
+#include "Action/IAction.hpp"
 
 class SoldierMove : public IAction {
 public:

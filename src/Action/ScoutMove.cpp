@@ -5,16 +5,25 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <vector>
 
 void ScoutMove::execute(Field& field, ant::Ant& ant) {
-    auto neighborCell = field.getNeighbors8(ant.getCurrentCell()->getX(), ant.getCurrentCell()->getY());
-    Cell* targetCell = nullptr; 
-
-    while(!targetCell || !targetCell->isAccessible() || targetCell->getAntCount() >= targetCell->getMaxAnts()) {
-        const int rand = std::rand() % neighborCell.size();
-        targetCell = neighborCell[rand];
+    const auto neighbors = field.getNeighbors8(
+        ant.getCurrentCell()->getX(),
+        ant.getCurrentCell()->getY()
+    );
+    std::vector<Cell*> availableNeighbors;
+    for (Cell* neighbor : neighbors) {
+        if (neighbor->isAccessible()) {
+            availableNeighbors.push_back(neighbor);
+        }
     }
-    
+
+    if (availableNeighbors.empty()) {
+        return;
+    }
+
+    Cell* targetCell = availableNeighbors[std::rand() % availableNeighbors.size()];
     field.moveAnt(ant.getCurrentCell(), targetCell, ant);
     targetCell->setExplored(true);
 }
