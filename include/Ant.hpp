@@ -2,9 +2,10 @@
 #define ANT_HPP
 
 #include "Cell.hpp"
-#include "./IAction.hpp"
+#include "Action/IAction.hpp"
 #include <memory>
 
+class Colony;
 
 namespace ant {
     class Ant {
@@ -16,14 +17,14 @@ namespace ant {
             virtual void returnToNest();
             Cell* getCurrentCell();
             void setCurrentCell(Cell *cell);
-            virtual int consomeFood();
+            virtual bool consumeFood(Colony* colony);
             void setAction(std::shared_ptr<IAction> action);
             void executeAction(Field& field);
-            virtual int getTurnBeforeEvolution();
             int getLifeTime() const;
             int getTimeBeforeDeath() const;
             void incrementLifeTime();
-            
+            virtual int getTurnBeforeEvolution();
+
         private: 
             Cell* memory = nullptr;
             int lifeTime;

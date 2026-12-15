@@ -1,9 +1,10 @@
 #include "Action/BabyMove.hpp"
 #include "Ant.hpp"
 #include "Field.hpp"
+#include "Action/ScoutMove.hpp"
+#include "Action/WorkerMove.hpp"
 #include "Ants/Scout.hpp"
-#include "../../include/Action/ScoutMove.hpp"
-#include "../../include/Action/WorkerMove.hpp"
+
 #include <algorithm>
 
 void BabyMove::execute(Field& field, ant::Ant& ant) {

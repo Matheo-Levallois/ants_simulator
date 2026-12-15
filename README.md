@@ -20,6 +20,10 @@ cmake --build build
 
 La fenêtre affiche le terrain : cases vertes pour le vide, grises pour les obstacles, jaunes pour la nourriture et rouge pour la colonie. Fermez la fenêtre pour quitter.
 
+Les ouvrières explorent les cases accessibles, ramassent une unité de nourriture à la fois et rentrent ensuite à la colonie par un chemin accessible. Elles déposent des phéromones sur les cases du trajet de retour et ajoutent leur récolte au stock de la colonie.
+
+Chaque case de colonie peut accueillir 100 fourmis. Lorsque l’occupation totale dépasse 50 % de la capacité actuelle, une case vide voisine est ajoutée au nid.
+
 ## Getting started
 
 To make it easy for you to get started with GitLab, here's a list of recommended next steps.

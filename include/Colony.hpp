@@ -24,6 +24,6 @@ public:
     void addFood(double amount);
     bool consumeFood(double amount);
 
-    void addAnt(std::unique_ptr<ant::Ant> ant);
+    bool addAnt(std::unique_ptr<ant::Ant> ant);
     std::vector<std::unique_ptr<ant::Ant>>& getAnts();
 };

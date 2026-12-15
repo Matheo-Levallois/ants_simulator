@@ -1,1 +1,4 @@
-build/
+/build/
+/out/
+/ant_colony
+/test_cells

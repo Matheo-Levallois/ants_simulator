@@ -1,8 +1,6 @@
 #include "Colony.hpp"
 #include "Ant.hpp"
 #include <algorithm>
-#include <exception>
-#include <iostream>
 
 Colony::Colony(int x, int y, double initialFood)
     : Cell(x, y, 100), foodUnits(std::max(0.0, initialFood)) {
@@ -37,16 +35,14 @@ bool Colony::consumeFood(double amount) {
     return true;
 }
 
-void Colony::addAnt(std::unique_ptr<ant::Ant> ant) {
-    try {
-        this->incrementAnts();
+bool Colony::addAnt(std::unique_ptr<ant::Ant> ant) {
+    if (!ant || !ant->getCurrentCell() || !ant->getCurrentCell()->isAccessible()) {
+        return false;
     }
-    catch (const std::exception& e) {
-        std::cerr << "Error occurred while adding ant to colony: " << e.what() << std::endl;
-    }
-    if (ant) {
-        ants.push_back(std::move(ant));
-    }
+
+    ant->getCurrentCell()->incrementAnts();
+    ants.push_back(std::move(ant));
+    return true;
 }
 
 std::vector<std::unique_ptr<ant::Ant>>& Colony::getAnts() {

@@ -1,12 +1,17 @@
-#include "../../include/Ants/queen.hpp"
-#include "../../include/Ants/Scout.hpp"
-#include "../../include/Ants/Soldier.hpp"
-#include "../../include/Ants/Worker.hpp"
+#include "Ants/queen.hpp"
+#include "Ants/Scout.hpp"
+#include "Ants/Soldier.hpp"
+#include "Ants/Worker.hpp"
+#include "Colony.hpp"
 
 #include <cstdlib>
 #include <memory>
 
 Queen::Queen() : ant::Ant(1000, 100) {}
+
+bool Queen::consumeFood(Colony* colony) {
+    return colony && colony->consumeFood(0.01);
+}
 
 std::unique_ptr<ant::Ant> Queen::createAnt(Cell* spawnCell) {
     const int choice = std::rand() % 100;

@@ -4,6 +4,9 @@
 #include "Food.hpp"
 #include "Colony.hpp"
 #include "Ant.hpp"
+#include "Action/ScoutMove.hpp"
+#include "Action/SoldierMove.hpp"
+#include "Field.hpp"
 
 #include <cassert>
 #include <cmath>
@@ -146,6 +149,29 @@ void testColony() {
     assert(colony.getAnts().empty());
 }
 
+void testColonyExpansion() {
+    Field field(5, 5);
+    Colony* colony = field.getColony();
+
+    for (int i = 0; i < 50; ++i) {
+        colony->incrementAnts();
+    }
+    assert(!field.expandColonyIfNeeded());
+
+    colony->incrementAnts();
+    assert(field.expandColonyIfNeeded());
+    assert(field.getAvailableColonyCell() != colony);
+
+    Cell* extension = field.getAvailableColonyCell();
+    assert(extension->getMaxAnts() == 100);
+    assert(extension->isExplored());
+
+    for (int i = 0; i < 50; ++i) {
+        extension->incrementAnts();
+    }
+    assert(field.expandColonyIfNeeded());
+}
+
 void testPolymorphism() {
     std::vector<std::unique_ptr<Cell>> grid;
     grid.push_back(std::make_unique<Empty>(0, 0));
@@ -164,6 +190,7 @@ int main() {
     testObstacle();
     testFood();
     testColony();
+    testColonyExpansion();
     testPolymorphism();
 
     std::cout << "All Cell tests passed!" << std::endl;
