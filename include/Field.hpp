@@ -39,7 +39,7 @@ public:
 
     void placeObstacles();
     void placeFood();
-    void updatePheromones(double evaporationRate = 0.05, double diffusionRate = 0.002);
+    void updatePheromones(double evaporationRate = 0.5, double diffusionRate = 0.002);
     void display() const;
     bool hasAdjacentObstacle(int x, int y) const;
     void moveAnt(Cell* sourceCell, Cell* targetCell, ant::Ant& ant);

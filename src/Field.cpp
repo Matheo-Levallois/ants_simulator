@@ -41,7 +41,7 @@ Field::Field(int width, int height)
     // on place la colonie au centre de la map
     int colony_x = width / 2;
     int colony_y = height / 2;
-    auto col = std::make_unique<Colony>(colony_x, colony_y, 2.0);
+    auto col = std::make_unique<Colony>(colony_x, colony_y, 20.0);
     colony = col.get();
     grid[colony_y][colony_x] = std::move(col);
     colonyCells.push_back(colony);
@@ -317,7 +317,7 @@ void Field::updatePheromones(double evaporationRate, double diffusionRate) {
             }
 
             double current = cell->getPheromones();
-            double remaining = current * (1.0 - evaporationRate);
+            double remaining = current - 0.25;
             nextPheromones[y][x] += remaining;
 
             if (current > 0.0 && diffusionRate > 0.0) {

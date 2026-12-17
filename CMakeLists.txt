@@ -38,6 +38,12 @@ add_executable(test_cells
     src/Field.cpp
     src/Food.cpp
     src/Obstacle.cpp
+    src/Action/BabyMove.cpp
+    src/Action/ReturnToNest.cpp
+    src/Action/ScoutMove.cpp
+    src/Action/WorkerMove.cpp
+    src/Ants/Scout.cpp
+    src/Ants/Worker.cpp
     src/Ants/Ant.cpp
 )
 target_include_directories(test_cells PRIVATE include)

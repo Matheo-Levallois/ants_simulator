@@ -57,4 +57,8 @@ namespace ant {
         return 0;
     }
 
+    void ant::Ant::setTimeBeforeDeath(int time) {
+        this->TimeBeforeDeath = time;
+    }
+
 }

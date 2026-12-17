@@ -2,6 +2,9 @@
 
 #include "include/Action/ScoutMove.hpp"
 #include "include/Ants/Scout.hpp"
+#include "include/Ants/Soldier.hpp"
+#include "include/Ants/Slaver.hpp"
+#include "include/Ants/Worker.hpp"
 #include "include/Ants/queen.hpp"
 #include "include/Cell.hpp"
 #include "include/Food.hpp"
@@ -61,11 +64,22 @@ sf::Color colorForCell(const Cell* cell) {
     }
 }
 
-void processEvents(sf::RenderWindow& window) {
+void processEvents(sf::RenderWindow& window, int& simulationStepsPerFrame) {
     sf::Event event;
     while (window.pollEvent(event)) {
         if (event.type == sf::Event::Closed) {
             window.close();
+        }
+        if (event.type == sf::Event::KeyPressed) {
+            if (event.key.code == sf::Keyboard::Num1) {
+                simulationStepsPerFrame = 1;
+            } else if (event.key.code == sf::Keyboard::Num2) {
+                simulationStepsPerFrame = 2;
+            } else if (event.key.code == sf::Keyboard::Num3) {
+                simulationStepsPerFrame = 5;
+            } else if (event.key.code == sf::Keyboard::Num4) {
+                simulationStepsPerFrame = 10;
+            }
         }
     }
 }
@@ -97,8 +111,18 @@ void drawAnts(
     for (const auto& ant : colony.getAnts()) {
         const Cell* antCell = ant->getCurrentCell();
         if (antCell) {
+            sf::Color antColor = sf::Color(180, 180, 180);
+            if (dynamic_cast<const Worker*>(ant.get())) {
+                antColor = sf::Color(80, 200, 120);
+            } else if (dynamic_cast<const Soldier*>(ant.get())) {
+                antColor = sf::Color(220, 70, 70);
+            } else if (dynamic_cast<const Scout*>(ant.get())) {
+                antColor = sf::Color(60, 170, 255);
+            } else if (dynamic_cast<const Slaver*>(ant.get())) {
+                antColor = sf::Color(180, 80, 220);
+            }
             cellShape.setPosition(antCell->getX() * cellWidth, antCell->getY() * cellHeight);
-            cellShape.setFillColor(sf::Color(60, 170, 255));
+            cellShape.setFillColor(antColor);
             window.draw(cellShape);
         }
     }
@@ -226,44 +250,44 @@ int main() {
     int totalHours = 0;
     double foodFound = 0.0;
     std::unordered_set<const Food*> discoveredFood;
+    int simulationStepsPerFrame = 1;
 
     // Chaque tour de boucle represente une heure de simulation.
     while (window.isOpen()) {
-        processEvents(window);
+        processEvents(window, simulationStepsPerFrame);
         if (!window.isOpen()) {
             break;
         }
 
-        ++totalHours;
-        field.expandColonyIfNeeded();
+        for (int step = 0; step < simulationStepsPerFrame; ++step) {
+            ++totalHours;
+            field.expandColonyIfNeeded();
 
-        
-        //scout->executeAction(field);
+            
+            //scout->executeAction(field);
 
-        // La reine cesse de produire des fourmis apres dix ans.
-        if (totalHours >= queenLifespanHours) {
-            queen.reset();
-        }
-
-        // Une journee de simulation correspond a 24 tours.
-        if (totalHours % hoursPerDay == 0) {
-            feedColonyDaily(*colony, queen);
-            field.updatePheromones();
-            Colony* colony = field.getColony();
-            if (Cell* spawnCell = field.getAvailableColonyCell()) {
-                colony->addAnt(queen->createAnt(spawnCell));
-                colony->addAnt(queen->createAnt(spawnCell));
+            // La reine cesse de produire des fourmis apres dix ans.
+            if (totalHours >= queenLifespanHours) {
+                queen.reset();
             }
 
-        }
-        
-        for (auto& ant : field.getColony()->getAnts()) {
-            ant->executeAction(field);
+            // Une journee de simulation correspond a 24 tours.
+            if (totalHours % hoursPerDay == 0) {
+                feedColonyDaily(*colony, queen);
+                field.updatePheromones();
+                Colony* colony = field.getColony();
+                if (queen) {
+                    if (Cell* spawnCell = field.getAvailableColonyCell()) {
+                        colony->addAnt(queen->createAnt(spawnCell));
+                        colony->addAnt(queen->createAnt(spawnCell));
+                    }
+                }
 
+            }
+            
+            // Les fourmis meurent apres deux ans et les ressources visitees sont comptabilisees.
+            ageAndRemoveAnts(field, *colony, discoveredFood, foodFound);
         }
-
-        // Les fourmis meurent apres deux ans et les ressources visitees sont comptabilisees.
-        ageAndRemoveAnts(field, *colony, discoveredFood, foodFound);
 
         // Dessine la carte, les fourmis et les informations de simulation.
         window.clear(sf::Color(30, 30, 30));
