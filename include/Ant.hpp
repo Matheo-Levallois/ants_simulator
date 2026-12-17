@@ -24,6 +24,7 @@ namespace ant {
             int getTimeBeforeDeath() const;
             void incrementLifeTime();
             virtual int getTurnBeforeEvolution();
+            void setTimeBeforeDeath(int time);
 
         private: 
             Cell* memory = nullptr;

@@ -4,8 +4,11 @@
 #include "Food.hpp"
 #include "Colony.hpp"
 #include "Ant.hpp"
+#include "Ants/Worker.hpp"
+#include "Action/ReturnToNest.hpp"
 #include "Action/ScoutMove.hpp"
 #include "Action/SoldierMove.hpp"
+#include "Action/WorkerMove.hpp"
 #include "Field.hpp"
 
 #include <cassert>
@@ -185,7 +188,86 @@ void testPolymorphism() {
     assert(grid[3]->getSymbol() == 'C' && grid[3]->isAccessible());
 }
 
+void testWorkerPathMemory() {
+    Worker worker;
+    Empty nest(0, 0);
+    Empty firstStep(1, 0);
+    Empty secondStep(2, 0);
+
+    worker.recordMove(&nest, &firstStep);
+    worker.recordMove(&firstStep, &secondStep);
+    assert(worker.getNextCellToNest() == &firstStep);
+
+    worker.popPathStep();
+    assert(worker.getNextCellToNest() == &nest);
+
+    worker.popPathStep();
+    assert(worker.getNextCellToNest() == nullptr);
+
+    worker.recordMove(&nest, &firstStep);
+    worker.recordMove(&firstStep, &secondStep);
+    worker.recordMove(&secondStep, &firstStep);
+    assert(worker.getNextCellToNest() == &nest);
+
+    Empty thirdStep(3, 0);
+    worker.recordMove(&firstStep, &secondStep);
+    worker.recordMove(&secondStep, &thirdStep);
+    worker.recordMove(&thirdStep, &firstStep);
+    assert(worker.getNextCellToNest() == &nest);
+
+    worker.clearPath();
+    assert(worker.getNextCellToNest() == nullptr);
+}
+
+void testWorkerDoesNotBounceBetweenTwoCells() {
+    Field field(2, 1);
+    Worker worker;
+    Cell* nest = field.getColony();
+    Cell* deadEnd = field.getCell(0, 0);
+    worker.setCurrentCell(deadEnd);
+    deadEnd->incrementAnts();
+    nest->incrementAnts();
+    worker.setPreviousCell(nest);
+
+    WorkerMove move;
+    move.execute(field, worker);
+
+    assert(worker.getCurrentCell() == deadEnd);
+    assert(deadEnd->getAntCount() == 1);
+    assert(nest->getAntCount() == 1);
+}
+
+void testWorkerCachesShortestRouteForReturn() {
+    Field field(5, 5);
+    for (int y = 0; y < field.getHeight(); ++y) {
+        for (int x = 0; x < field.getWidth(); ++x) {
+            field.getCell(x, y)->setExplored(true);
+        }
+    }
+
+    Worker worker;
+    Cell* start = field.getCell(0, 0);
+    Cell* nest = field.getColony();
+    start->incrementAnts();
+    worker.setCurrentCell(start);
+    worker.pickUpFood(1.0);
+
+    ReturnToNest action;
+    action.execute(field, worker);
+
+    assert(worker.getCurrentCell() != start);
+    assert(worker.getNextCellToNest() == nest);
+    assert(approxEqual(start->getPheromones(), 0.0));
+
+    action.execute(field, worker);
+
+    assert(worker.getCurrentCell() == nest);
+}
+
 int main() {
+    testWorkerPathMemory();
+    testWorkerDoesNotBounceBetweenTwoCells();
+    testWorkerCachesShortestRouteForReturn();
     testEmpty();
     testObstacle();
     testFood();

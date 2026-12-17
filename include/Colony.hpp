@@ -14,7 +14,7 @@ private:
     std::vector<std::unique_ptr<ant::Ant>> ants;
 
 public:
-    Colony(int x, int y, double initialFood = 2.0);
+    Colony(int x, int y, double initialFood = 20.0);
     ~Colony() override;
 
     bool isAccessible() const override;

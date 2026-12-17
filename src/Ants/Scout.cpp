@@ -1,7 +1,7 @@
 #include "Ants/Scout.hpp"
 #include "Action/BabyMove.hpp"
 
-Scout::Scout() : ant::Ant(0, 10) {
+Scout::Scout() : Worker() {
     this->setAction(std::make_shared<BabyMove>());
 }
 
