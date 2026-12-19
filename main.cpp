@@ -9,14 +9,16 @@
 #include "include/Cell.hpp"
 #include "include/Food.hpp"
 #include "include/Field.hpp"
-#include "include/Food.hpp"
 
-#include <iostream>
+#include <fstream>
 #include <iomanip>
+#include <iostream>
 #include <memory>
 #include <sstream>
 #include <string>
 #include <unordered_set>
+#include <utility>
+#include <vector>
 
 namespace {
 
@@ -64,6 +66,25 @@ sf::Color colorForCell(const Cell* cell) {
     }
 }
 
+sf::Color colorForAnt(const ant::Ant& ant) {
+    if (dynamic_cast<const Scout*>(&ant)) {
+        return sf::Color(60, 170, 255);
+    }
+    if (dynamic_cast<const Worker*>(&ant)) {
+        return sf::Color(80, 200, 120);
+    }
+    if (dynamic_cast<const Soldier*>(&ant)) {
+        return sf::Color(220, 70, 70);
+    }
+    if (dynamic_cast<const Slaver*>(&ant)) {
+        return sf::Color(180, 80, 220);
+    }
+    if (dynamic_cast<const Queen*>(&ant)) {
+        return sf::Color(255, 215, 0);
+    }
+    return sf::Color(180, 180, 180);
+}
+
 void processEvents(sf::RenderWindow& window, int& simulationStepsPerFrame) {
     sf::Event event;
     while (window.pollEvent(event)) {
@@ -79,26 +100,59 @@ void processEvents(sf::RenderWindow& window, int& simulationStepsPerFrame) {
                 simulationStepsPerFrame = 5;
             } else if (event.key.code == sf::Keyboard::Num4) {
                 simulationStepsPerFrame = 10;
+            } else if (event.key.code == sf::Keyboard::Num5) {
+                simulationStepsPerFrame = 25;
+            } else if (event.key.code == sf::Keyboard::Num6) {
+                simulationStepsPerFrame = 50;
+            } else if (event.key.code == sf::Keyboard::Num7) {
+                simulationStepsPerFrame = 100;
+            } else if (event.key.code == sf::Keyboard::Num8) {
+                simulationStepsPerFrame = 250;
+            } else if (event.key.code == sf::Keyboard::Num9) {
+                simulationStepsPerFrame = 500;
             }
         }
     }
 }
 
-void drawField(
-    sf::RenderWindow& window,
+sf::VertexArray createFieldVertices(
     const Field& field,
-    sf::RectangleShape& cellShape,
     float cellWidth,
     float cellHeight
 ) {
+    sf::VertexArray vertices(sf::Quads, field.getWidth() * field.getHeight() * 4);
     for (int y = 0; y < field.getHeight(); ++y) {
         for (int x = 0; x < field.getWidth(); ++x) {
             const Cell* cell = field.getCell(x, y);
-            cellShape.setPosition(x * cellWidth, y * cellHeight);
-            cellShape.setFillColor(colorForCell(cell));
-            window.draw(cellShape);
+            const std::size_t base = static_cast<std::size_t>(y * field.getWidth() + x) * 4;
+            const float left = x * cellWidth;
+            const float top = y * cellHeight;
+            const float right = left + cellWidth - 1.0f;
+            const float bottom = top + cellHeight - 1.0f;
+            vertices[base + 0].position = sf::Vector2f(left, top);
+            vertices[base + 1].position = sf::Vector2f(right, top);
+            vertices[base + 2].position = sf::Vector2f(right, bottom);
+            vertices[base + 3].position = sf::Vector2f(left, bottom);
+            const sf::Color color = colorForCell(cell);
+            for (std::size_t corner = 0; corner < 4; ++corner) {
+                vertices[base + corner].color = color;
+            }
         }
     }
+    return vertices;
+}
+
+void drawField(sf::RenderWindow& window, const Field& field, sf::VertexArray& vertices) {
+    for (int y = 0; y < field.getHeight(); ++y) {
+        for (int x = 0; x < field.getWidth(); ++x) {
+            const std::size_t base = static_cast<std::size_t>(y * field.getWidth() + x) * 4;
+            const sf::Color color = colorForCell(field.getCell(x, y));
+            for (std::size_t corner = 0; corner < 4; ++corner) {
+                vertices[base + corner].color = color;
+            }
+        }
+    }
+    window.draw(vertices);
 }
 
 void drawAnts(
@@ -106,25 +160,51 @@ void drawAnts(
     Colony& colony,
     sf::RectangleShape& cellShape,
     float cellWidth,
-    float cellHeight
+    float cellHeight,
+    Queen* queen
 ) {
     for (const auto& ant : colony.getAnts()) {
         const Cell* antCell = ant->getCurrentCell();
         if (antCell) {
-            sf::Color antColor = sf::Color(180, 180, 180);
-            if (dynamic_cast<const Worker*>(ant.get())) {
-                antColor = sf::Color(80, 200, 120);
-            } else if (dynamic_cast<const Soldier*>(ant.get())) {
-                antColor = sf::Color(220, 70, 70);
-            } else if (dynamic_cast<const Scout*>(ant.get())) {
-                antColor = sf::Color(60, 170, 255);
-            } else if (dynamic_cast<const Slaver*>(ant.get())) {
-                antColor = sf::Color(180, 80, 220);
-            }
             cellShape.setPosition(antCell->getX() * cellWidth, antCell->getY() * cellHeight);
-            cellShape.setFillColor(antColor);
+            cellShape.setFillColor(colorForAnt(*ant));
             window.draw(cellShape);
         }
+    }
+
+    if (queen && queen->getCurrentCell()) {
+        const Cell* queenCell = queen->getCurrentCell();
+        cellShape.setPosition(queenCell->getX() * cellWidth, queenCell->getY() * cellHeight);
+        cellShape.setFillColor(colorForAnt(*queen));
+        window.draw(cellShape);
+    }
+}
+
+void drawAntLegend(sf::RenderWindow& window, const sf::Font& font) {
+    sf::Text title("LEGENDE - FOURMIS", font, 18);
+    title.setFillColor(sf::Color::White);
+    title.setPosition(mapWidth + 20, 565);
+    window.draw(title);
+
+    const std::vector<std::pair<std::string, sf::Color>> entries = {
+        {"Reine", sf::Color(255, 215, 0)},
+        {"Ouvriere", sf::Color(80, 200, 120)},
+        {"Eclaireuse", sf::Color(60, 170, 255)},
+        {"Soldat", sf::Color(220, 70, 70)},
+        {"Esclavagiste", sf::Color(180, 80, 220)}
+    };
+
+    sf::RectangleShape swatch(sf::Vector2f(14, 14));
+    sf::Text label("", font, 16);
+    label.setFillColor(sf::Color::White);
+    for (std::size_t index = 0; index < entries.size(); ++index) {
+        const float y = 600.0f + static_cast<float>(index) * 30.0f;
+        swatch.setPosition(mapWidth + 22, y + 3);
+        swatch.setFillColor(entries[index].second);
+        window.draw(swatch);
+        label.setString(entries[index].first);
+        label.setPosition(mapWidth + 45, y);
+        window.draw(label);
     }
 }
 
@@ -134,7 +214,8 @@ void drawPanel(
     Colony& colony,
     int totalHours,
     double foodFound,
-    bool queenAlive
+    bool queenAlive,
+    int simulationStepsPerFrame
 ) {
     sf::RectangleShape panel(sf::Vector2f(panelWidth, mapHeight));
     panel.setPosition(mapWidth, 0);
@@ -150,7 +231,8 @@ void drawPanel(
         "--------------------\n\n"
         "Annees ecoulees : " + std::to_string(year) + "\n\n"
         "Heure du jour : " + std::to_string(hourOfDay) + " / 24\n\n"
-        "Fourmis : " + std::to_string(colony.getAnts().size()) + "\n\n"
+        "Fourmis : " + std::to_string(colony.getAnts().size() + (queenAlive ? 1 : 0)) + "\n\n"
+        "Vitesse : " + std::to_string(simulationStepsPerFrame) + " h/image\n\n"
         "Stock colonie : " + colonyFood.str() + " unites\n\n"
         "Nourriture trouvee :\n" +
         std::to_string(static_cast<long long>(foodFound)) + " unites\n\n"
@@ -206,9 +288,65 @@ void ageAndRemoveAnts(
     }
 }
 
+struct AntCounts {
+    std::size_t total = 0;
+    std::size_t queen = 0;
+    std::size_t workers = 0;
+    std::size_t scouts = 0;
+    std::size_t soldiers = 0;
+    std::size_t slavers = 0;
+};
+
+AntCounts countAnts(Colony& colony, bool queenAlive) {
+    AntCounts counts;
+    counts.queen = queenAlive ? 1 : 0;
+    for (const auto& ant : colony.getAnts()) {
+        if (dynamic_cast<const Scout*>(ant.get())) {
+            ++counts.scouts;
+        } else if (dynamic_cast<const Worker*>(ant.get())) {
+            ++counts.workers;
+        } else if (dynamic_cast<const Soldier*>(ant.get())) {
+            ++counts.soldiers;
+        } else if (dynamic_cast<const Slaver*>(ant.get())) {
+            ++counts.slavers;
+        }
+    }
+    counts.total = colony.getAnts().size() + counts.queen;
+    return counts;
+}
+
+bool writeEvolutionRow(
+    std::ofstream& output,
+    Colony& colony,
+    int totalHours,
+    double foodFound,
+    bool queenAlive
+) {
+    const AntCounts counts = countAnts(colony, queenAlive);
+    output << totalHours << ' '
+           << counts.total << ' '
+           << counts.queen << ' '
+           << counts.workers << ' '
+           << counts.scouts << ' '
+           << counts.soldiers << ' '
+           << counts.slavers << ' '
+           << std::fixed << std::setprecision(3)
+           << colony.getFoodUnits() << ' '
+           << foodFound << '\n';
+    return static_cast<bool>(output);
+}
+
 } // namespace
 
 int main() {
+    std::ofstream evolutionFile("evolution.txt", std::ios::trunc);
+    if (!evolutionFile) {
+        std::cerr << "Erreur : impossible d'ouvrir evolution.txt en ecriture." << std::endl;
+        return 1;
+    }
+    evolutionFile << "# heure total reine ouvrieres eclaireuses soldats esclavagistes "
+                     "stock_colonie nourriture_recoltee\n";
+
     Field field = Field::createField(210, 201);
     Colony* colony = field.getColony();
 
@@ -229,10 +367,21 @@ int main() {
     auto queen = std::make_unique<Queen>();
     queen->setCurrentCell(colony);
 
+    if (!writeEvolutionRow(evolutionFile, *colony, 0, 0.0, true)) {
+        std::cerr << "Erreur : impossible d'initialiser evolution.txt." << std::endl;
+        return 1;
+    }
+    evolutionFile.flush();
+    if (!evolutionFile) {
+        std::cerr << "Erreur : impossible d'initialiser evolution.txt." << std::endl;
+        return 1;
+    }
+
     const float cellWidth = static_cast<float>(mapWidth) / field.getWidth();
     const float cellHeight = static_cast<float>(mapHeight) / field.getHeight();
     sf::RectangleShape cellShape;
     cellShape.setSize(sf::Vector2f(cellWidth - 1.0f, cellHeight - 1.0f));
+    sf::VertexArray fieldVertices = createFieldVertices(field, cellWidth, cellHeight);
 
     // Charge la police utilisee dans le panneau d'informations.
     sf::Font font;
@@ -263,7 +412,6 @@ int main() {
             ++totalHours;
             field.expandColonyIfNeeded();
 
-            
             //scout->executeAction(field);
 
             // La reine cesse de produire des fourmis apres dix ans.
@@ -284,16 +432,40 @@ int main() {
                 }
 
             }
-            
             // Les fourmis meurent apres deux ans et les ressources visitees sont comptabilisees.
             ageAndRemoveAnts(field, *colony, discoveredFood, foodFound);
+            if (!writeEvolutionRow(
+                    evolutionFile,
+                    *colony,
+                    totalHours,
+                    foodFound,
+                    static_cast<bool>(queen))) {
+                std::cerr << "Erreur : impossible de mettre a jour evolution.txt." << std::endl;
+                window.close();
+                return 1;
+            }
+        }
+        evolutionFile.flush();
+        if (!evolutionFile) {
+            std::cerr << "Erreur : impossible de mettre a jour evolution.txt." << std::endl;
+            window.close();
+            return 1;
         }
 
         // Dessine la carte, les fourmis et les informations de simulation.
         window.clear(sf::Color(30, 30, 30));
-        drawField(window, field, cellShape, cellWidth, cellHeight);
-        drawAnts(window, *colony, cellShape, cellWidth, cellHeight);
-        drawPanel(window, infoText, *colony, totalHours, foodFound, static_cast<bool>(queen));
+        drawField(window, field, fieldVertices);
+        drawAnts(window, *colony, cellShape, cellWidth, cellHeight, queen.get());
+        drawPanel(
+            window,
+            infoText,
+            *colony,
+            totalHours,
+            foodFound,
+            static_cast<bool>(queen),
+            simulationStepsPerFrame
+        );
+        drawAntLegend(window, font);
         window.display();
     }
 

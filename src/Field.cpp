@@ -307,7 +307,9 @@ void Field::placeFood() {
 }
 
 void Field::updatePheromones(double evaporationRate, double diffusionRate) {
-    std::vector<std::vector<double>> nextPheromones(height, std::vector<double>(width, 0.0));
+    std::vector<double> nextPheromones(static_cast<std::size_t>(width) * height, 0.0);
+    static constexpr int dx[8] = {-1, -1, -1, 0, 0, 1, 1, 1};
+    static constexpr int dy[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
 
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
@@ -316,16 +318,25 @@ void Field::updatePheromones(double evaporationRate, double diffusionRate) {
                 continue;
             }
 
+            const std::size_t cellIndex = static_cast<std::size_t>(y) * width + x;
             double current = cell->getPheromones();
             double remaining = current - 0.25;
-            nextPheromones[y][x] += remaining;
+            nextPheromones[cellIndex] += remaining;
 
             if (current > 0.0 && diffusionRate > 0.0) {
-                auto neighbors = getNeighbors8(x, y);
                 double diffused = current * diffusionRate;
-                for (Cell* neighbor : neighbors) {
+                for (int neighborIndex = 0; neighborIndex < 8; ++neighborIndex) {
+                    const int neighborX = x + dx[neighborIndex];
+                    const int neighborY = y + dy[neighborIndex];
+                    if (!inLimits(neighborX, neighborY)) {
+                        continue;
+                    }
+
+                    Cell* neighbor = grid[neighborY][neighborX].get();
                     if (dynamic_cast<Obstacle*>(neighbor) == nullptr) {
-                        nextPheromones[neighbor->getY()][neighbor->getX()] += diffused;
+                        const std::size_t neighborCellIndex =
+                            static_cast<std::size_t>(neighborY) * width + neighborX;
+                        nextPheromones[neighborCellIndex] += diffused;
                     }
                 }
             }
@@ -334,7 +345,8 @@ void Field::updatePheromones(double evaporationRate, double diffusionRate) {
 
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
-            grid[y][x]->setPheromones(nextPheromones[y][x]);
+            const std::size_t cellIndex = static_cast<std::size_t>(y) * width + x;
+            grid[y][x]->setPheromones(nextPheromones[cellIndex]);
         }
     }
 }

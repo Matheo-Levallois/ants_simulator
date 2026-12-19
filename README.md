@@ -1,13 +1,9 @@
-# fourmis_CPP
-
-##
-Link to create class : https://stackoverflow.com/questions/41087485/how-to-divide-class-in-c-into-hpp-and-cpp-files
-
+# Simulation de colonie de fourmis
 
 Le projet utilise SFML 2.5 ou une version ultérieure de SFML 2. Sous Debian ou Ubuntu, installez les dépendances avec :
 
 ```sh
-sudo apt install cmake g++ libsfml-dev
+sudo apt install cmake g++ libsfml-dev gnuplot
 ```
 
 Configurez et compilez depuis la racine du dépôt :
@@ -18,11 +14,23 @@ cmake --build build
 ./build/fourmis_cpp
 ```
 
-La fenêtre affiche le terrain : cases vertes pour le vide, grises pour les obstacles, jaunes pour la nourriture et rouge pour la colonie. Fermez la fenêtre pour quitter.
+La fenêtre affiche le terrain et une légende des couleurs des fourmis : reine (jaune), ouvrière (vert), éclaireuse (bleu), soldat (rouge) et esclavagiste (violet). Les touches `1` à `9` règlent le nombre d'heures simulées par image, de 1 à 500. Le terrain est dessiné en un seul lot pour limiter le coût du rendu. Fermez la fenêtre pour quitter.
 
 Les ouvrières explorent les cases accessibles, ramassent une unité de nourriture à la fois et rentrent ensuite à la colonie par un chemin accessible. Elles déposent des phéromones sur les cases du trajet de retour et ajoutent leur récolte au stock de la colonie.
 
 Chaque case de colonie peut accueillir 100 fourmis. Lorsque l’occupation totale dépasse 50 % de la capacité actuelle, une case vide voisine est ajoutée au nid.
+
+## Suivi avec Gnuplot
+
+Au lancement, le simulateur crée ou remplace `evolution.txt`, puis écrit une ligne après chaque heure simulée. Les colonnes contiennent l'heure, l'effectif total, les effectifs par type, le stock de nourriture de la colonie et la nourriture découverte.
+
+Lancez le graphique en direct dans un autre terminal pendant que le simulateur tourne :
+
+```sh
+gnuplot -persist evolution.gnuplot
+```
+
+Le graphique se rafraîchit chaque seconde dans une fenêtre séparée. Arrêtez Gnuplot avec `Ctrl+C`.
 
 ## Getting started
 
