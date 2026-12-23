@@ -65,6 +65,8 @@ void ReturnToNest::execute(Field& field, ant::Ant& ant) {
         return;
     }
 
+    currentCell->addPheromones(1);
+
     if (field.isColonyCell(currentCell)) {
         const double depositedFood = worker->dropDownFood();
         colony->addFood(depositedFood);
