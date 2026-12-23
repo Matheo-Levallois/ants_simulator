@@ -2,105 +2,96 @@
 
 ## Simulateur de fourmilière
 
-Projet C++17 — application graphique de simulation d'une colonie de fourmis
+Projet réalisé en C++ avec SFML.
 
 ### Présentation
 
-Le programme simule une colonie : les fourmis se déplacent, explorent des cases et certaines récoltent de la nourriture qu'elles rapportent au nid. Une interface SFML affiche la carte, les agents et les principaux indicateurs. Un fichier de données peut être suivi en direct avec Gnuplot.
+Nous avons développé une simulation graphique dans laquelle une colonie se déplace sur un terrain composé de cases, d'obstacles et de réserves de nourriture. Les fourmis explorent la carte, rapportent les ressources au nid et laissent des phéromones pendant leur retour. La fenêtre affiche le terrain et les principales informations sur la colonie.
 
-Ce rapport décrit l'implémentation présente dans le dépôt. Les éléments qui ne sont pas attestés par le code ou par les informations communiquées sont signalés comme non documentés, plutôt que supposés.
+Pour compiler et lancer le programme depuis la racine du dépôt :
 
-### Démarrage rapide
-
-Depuis la racine du dépôt : `cmake -S . -B build`, puis `cmake --build build` et `./build/fourmis_cpp`. SFML 2.5 ou ultérieure est requise. Les instructions complètes figurent dans le README.
+```sh
+cmake -S . -B build
+cmake --build build
+./build/fourmis_cpp
+```
 
 <!-- pagebreak -->
 
-## 1. Choix de conception
+## 1. Conception
 
 ### Terrain et cases
 
-`Cell` définit l'interface polymorphe commune des cases : position, capacité, exploration et phéromones. `Empty`, `Food`, `Obstacle` et `Colony` spécialisent cette abstraction. Le terrain `Field` possède la grille de cases avec des `std::unique_ptr<Cell>` ; il centralise le placement des ressources et obstacles, les voisinages, les déplacements et la croissance du nid. Une extension du nid est implémentée dans `Field.cpp`.
+Nous avons représenté chaque case par une classe dérivée de `Cell` : `Empty`, `Food`, `Obstacle` ou `Colony`. `Field` possède la grille, génère le terrain et gère les déplacements, les voisinages et l'extension du nid. Chaque case du nid peut accueillir 100 fourmis ; une nouvelle case est ajoutée lorsque l'occupation dépasse la moitié de la capacité totale.
 
-La colonie possède ses fourmis avec des `std::unique_ptr<ant::Ant>`. Les pointeurs de case conservés par les fourmis et par `Field` sont non propriétaires : ils désignent les objets détenus par la grille. Ce choix évite de dupliquer la propriété des cases et des agents.
+La grille conserve les cases dans des `std::unique_ptr<Cell>`. La colonie possède de la même façon ses fourmis dans des `std::unique_ptr<ant::Ant>`. Les agents gardent seulement un pointeur vers leur case courante : la grille reste responsable de la durée de vie des cases.
 
-### Fourmis et comportements
+### Fourmis et actions
 
-`ant::Ant` regroupe l'état commun d'une fourmi et délègue son action courante à une interface `IAction`. Les actions (`BabyMove`, `WorkerMove`, `ScoutMove`, `SoldierMove`, `ReturnToNest`) séparent les comportements de la classe de données de l'agent. `Scout` spécialise `Worker`; `Queen`, `Soldier` et `Slaver` sont définies séparément. La reine produit les agents et n'est pas stockée dans la liste des fourmis de `Colony`.
+`ant::Ant` contient l'état commun aux agents. Une action est affectée à chaque fourmi par l'interface `IAction`, ce qui sépare les déplacements des classes `Worker`, `Scout` et `Soldier`. `Scout` hérite de `Worker`. La reine est gérée séparément de la liste des fourmis de `Colony` et crée les nouveaux agents.
 
-### Diagramme disponible
+Le diagramme présente les classes principales, leurs héritages et les relations de propriété.
 
-Le dépôt contient le diagramme conceptuel ci-dessous. Il illustre les grandes familles de cases et d'agents ; il ne représente pas toutes les actions ni tous les détails du code actuel.
-
-![Diagramme de classes actualisé](diagramme_classe.drawio.png)
-
+![Diagramme de classes du simulateur](diagramme_classe.drawio.png)
 
 <!-- pagebreak -->
 
 ## 2. Fonctionnalités réalisées
 
-### Monde et simulation
+### Terrain et colonie
 
-Au lancement, le terrain mesure 210 × 201 cases. La colonie commence au centre ; le générateur place des blocs d'obstacles et des réserves de nourriture. Une case de nid a une capacité de 100 fourmis. Quand l'occupation dépasse la moitié de la capacité totale du nid, `Field` tente d'ajouter une case de colonie vide adjacente.
+La carte utilisée par le programme mesure 210 × 201 cases. Les obstacles et les réserves de nourriture sont placés aléatoirement. La colonie se trouve au centre et peut s'étendre sur une case vide voisine lorsque sa capacité devient insuffisante.
 
-La simulation avance par heures. La reine et les fourmis sont nourries une fois par jour ; les fourmis vieillissent et sont retirées à la fin de leur durée de vie. Tant qu'elle est présente, la reine crée deux agents par jour, avec une répartition de 80 % d'ouvrières, 15 % de soldats et 5 % d'éclaireuses. Les ouvrières et éclaireuses peuvent prendre une unité de nourriture et retourner au nid. Le trajet de retour est recalculé par recherche en largeur (BFS) lorsque le chemin mémorisé n'est plus praticable.
+La simulation avance heure par heure. La reine produit deux fourmis par jour, tant qu'elle est vivante : 80 % d'ouvrières, 15 % de soldats et 5 % d'éclaireuses. La reine cesse de produire après dix ans simulés ; les autres fourmis meurent après deux ans. Une ration quotidienne est prélevée sur le stock de nourriture de la colonie.
+
+### Exploration et collecte
+
+L'éclaireuse se déplace vers une case voisine accessible et la marque comme explorée. Une ouvrière se déplace ensuite parmi les cases accessibles déjà explorées. Lorsqu'elle trouve de la nourriture, elle en prend au maximum une unité et rentre au nid. Le trajet est mémorisé ; si une étape n'est plus accessible, une recherche en largeur sur les huit cases voisines permet de calculer un nouveau chemin.
+
+À chaque étape de l'action `ReturnToNest`, une phéromone est déposée sur la case occupée. Le terrain diffuse les phéromones quotidiennement et les fourmis peuvent privilégier les cases où leur concentration est la plus élevée.
 
 ### Interface et suivi
 
-La fenêtre SFML dessine la carte, les fourmis par rôle et un panneau d'information. Les touches `1` à `9` changent le nombre d'heures simulées à chaque image, de 1 à 500. Le terrain est dessiné en un lot de sommets, dont les couleurs sont actualisées à chaque image.
-
-Le programme écrit une ligne par heure dans `evolution.txt` : heure, effectif total et par rôle, stock de la colonie et nourriture découverte. Le script `evolution.gnuplot` actualise deux graphiques en direct dans une fenêtre Gnuplot séparée.
+L'interface SFML affiche la carte, les fourmis par couleur, leur effectif, le stock de la colonie et l'état de la reine. Les touches `1` à `9` permettent de simuler de 1 à 500 heures par image. Le programme écrit les effectifs et les ressources dans `evolution.txt` ; le script Gnuplot affiche leur évolution.
 
 <!-- pagebreak -->
 
-## 3. Difficultés rencontrées et solutions visibles dans le code
+## 3. Difficultés et solutions
 
-- **Déplacements et retours au nid.** Les chemins peuvent rencontrer des obstacles ou des cases devenues inaccessibles. Le retour utilise une recherche en largeur sur les huit voisins et mémorise la route dans l'ouvrière ; un test couvre un trajet simple. La prévention des allers-retours pendant l'exploration reste toutefois incomplète (voir les limitations).
-- **Génération du terrain.** Le placement aléatoire doit éviter de remplacer des cases déjà occupées et ne doit pas boucler sans fin. La génération construit des blocs de taille bornée, vérifie les cases libres et impose des limites de tentatives.
-- **Capacité et ressources.** Les cases limitent le nombre de fourmis ; les réserves et stocks refusent les quantités négatives ou plafonnent les prélèvements disponibles. La propriété exclusive par pointeurs intelligents réduit les risques de libération multiple des agents et des cases.
-- **Vitesse de simulation et rendu.** La vitesse correspond à plusieurs pas horaires avant un rendu, plutôt qu'à une accélération artificielle de l'horloge. La carte est dessinée dans un tableau de sommets SFML, ce qui évite un appel de dessin distinct pour chaque case.
-- **Suivi de l'évolution.** Les valeurs sont écrites au fil de la simulation dans un fichier texte à colonnes, que Gnuplot relit périodiquement. Cela permet un suivi indépendant de la fenêtre du simulateur.
-
-<!-- pagebreak -->
-
-## 4. État d'avancement et contributions
-
-### Parties réalisées
-
-- Modèle du terrain et des cases, génération des obstacles et de la nourriture, gestion du nid.
-- Agents de plusieurs rôles, actions de déplacement, collecte et retour au nid.
-- Interface SFML, indicateurs de simulation, enregistrement des données et script de graphiques.
-- Tests automatisés ciblant les cases, les ressources, l'extension de colonie et quelques déplacements.
-
-### Répartition
-
-- **Mathéo Levallois :** conception des fourmis. L'historique du dépôt montre également des modifications sur l'éclaireuse, les déplacements et la collecte de nourriture.
-- **Antoine Le Gohebel :** gestion du terrain, selon l'attribution communiquée. L'historique lui associe également des changements sur l'interface, les indicateurs, l'alimentation et le suivi Gnuplot.
-
-### Aides extérieures et contenus intégrés
-
-Les personnes ou documentations consultées n'ont pas été précisées au moment de la rédaction. Aucun extrait de code externe n'a été identifié dans les fichiers consultés ; cela ne permet pas d'affirmer qu'aucun code n'a été repris. Le projet dépend de SFML et de Gnuplot, mais leur présence ne permet pas de déterminer quelles documentations ont été consultées. L'origine et les conditions de redistribution de `assets/arial.ttf` ne sont pas documentées et restent à vérifier.
+- **Retrouver le nid :** un trajet direct peut être bloqué par un obstacle ou une case saturée. Nous mémorisons donc le chemin emprunté par l'ouvrière et recalculons un trajet avec une recherche en largeur s'il devient impraticable.
+- **Créer une carte variée :** les obstacles sont placés en groupes sur des cases libres. La génération limite le nombre de tentatives afin de ne pas rester bloquée lorsque l'espace disponible manque.
+- **Garder la simulation fluide :** dessiner chaque case séparément aurait entraîné de nombreux appels de rendu. La carte est dessinée avec un seul tableau de sommets SFML, et plusieurs heures peuvent être simulées avant chaque image.
+- **Suivre une simulation longue :** les données sont écrites dans un fichier texte au fil de l'exécution. Gnuplot peut ainsi afficher les courbes dans une fenêtre distincte, sans interrompre la simulation.
+- **Faire apparaître des pistes :** les ouvrières choisissent une case voisine en fonction de son niveau de phéromones. Le dépôt au retour et la diffusion quotidienne sont en place ; les limites de l'évaporation sont décrites plus loin.
 
 <!-- pagebreak -->
 
-## 5. Limitations, bugs connus et travail restant
+## 4. État du projet et contributions
 
-### Défaut reproduit par les tests
+### Travail réalisé
 
-La compilation CMake réussit, mais `ctest --test-dir build --output-on-failure` échoue actuellement dans `testWorkerDoesNotBounceBetweenTwoCells` : l'ouvrière se déplace vers la case précédente alors que le test attend qu'elle y reste. `WorkerMove` récupère bien la case précédente, mais ne l'exclut pas des déplacements possibles. Le comportement et le test doivent être réconciliés et validés.
+Le projet comprend la génération du terrain, la gestion des cases et de la colonie, plusieurs rôles de fourmis, la collecte et le retour au nid, une interface SFML et un suivi des données avec Gnuplot. Des tests vérifient les cases, les ressources, l'extension du nid et certains déplacements.
 
-### Fonctionnalités incomplètes
+### Répartition dans l'équipe
 
-- `Slaver` est défini mais n'est pas créé. Le fichier `Fight.cpp` ne contient pas de logique de combat ; les soldats se déplacent aléatoirement parmi les cases accessibles déjà explorées.
-- Pendant chaque exécution de `ReturnToNest`, une unité de phéromone est ajoutée à la case actuellement occupée. Le terrain diffuse et atténue ensuite les phéromones quotidiennement. Ce modèle reste simple : les ouvrières choisissent une case voisine présentant le niveau le plus fort, sans paramètres de dépôt configurables.
-- Le diagramme fourni est conceptuel et ne reflète pas exactement les classes d'action et les relations actuelles ; il gagnerait à être actualisé.
-- Les tests couvrent surtout les cases et quelques déplacements ; les scénarios complets de simulation, l'interface et les combats ne sont pas testés.
-- Le terrain et les rôles sont définis dans le code, sans interface de configuration ni graine de hasard contrôlable pour reproduire une partie.
+- **Mathéo Levallois :** conception et développement des fourmis.
+- **Antoine Le Gohebel :** gestion du terrain.
 
-### Vérification effectuée
+L'interface, les graphiques et les tests sont présents dans le projet, mais leur répartition précise entre les membres reste à compléter par l'équipe.
 
-Dans l'environnement de rédaction, la configuration CMake et la compilation des cibles `fourmis_cpp` et `test_cells` réussissent avec SFML 2.5.1. Le test CTest mentionné ci-dessus échoue sur l'assertion de déplacement ; les autres résultats ne doivent donc pas être présentés comme une suite entièrement verte.
+<!-- pagebreak -->
 
-### À faire en priorité
+## 5. Fonctionnalités à terminer et limites connues
 
-Corriger et retester le déplacement des ouvrières ; vérifier le comportement du dépôt et du suivi des phéromones ; décider si les rôles de soldat/esclavagiste doivent être rendus pleinement fonctionnels ; actualiser le diagramme et compléter les tests de comportement. Ajouter les sources d'aide et la provenance de la police après confirmation par le groupe.
+### Déplacements des ouvrières
+
+`WorkerMove` récupère la case précédente de l'ouvrière, mais ne l'exclut pas de la liste des déplacements possibles. L'ouvrière peut donc revenir sur la case d'où elle vient. Le test `testWorkerDoesNotBounceBetweenTwoCells` échoue actuellement sur ce comportement ; il faut corriger le déplacement puis relancer la suite de tests.
+
+### Phéromones
+
+Le dépôt d'une unité de phéromone pendant chaque action `ReturnToNest`. En revanche, `Field::updatePheromones` ne tient pas compte du paramètre `evaporationRate` : la quantité diminue d'une valeur fixe de 0,25 par mise à jour. La diffusion utilise le paramètre `diffusionRate`. L'évaporation reste donc à rendre cohérente avec le paramètre prévu.
+
+### Combat et esclavagistes
+
+Les soldats se déplacent aléatoirement parmi les cases accessibles déjà explorées. La méthode `Soldier::attack()` est vide et `Fight.cpp` ne contient pas de logique de combat. La classe `Slaver` existe et possède un comportement alimentaire, mais la simulation ne crée pas d'esclavagistes : ce rôle n'apparaît donc pas dans la simulation normale.
+

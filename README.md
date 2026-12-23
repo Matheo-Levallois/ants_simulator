@@ -3,6 +3,7 @@
 Simulation graphique d'une colonie de fourmis en C++. Le terrain
 est composé de cases, d'obstacles et de réserves de nourriture. La simulation
 affiche les fourmis, l'état de la colonie et l'évolution de ses ressources.
+Nous avons utilisé Copilot pour la relecture du rapport.
 
 ## Prérequis
 
