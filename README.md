@@ -16,7 +16,7 @@ Sur Debian ou Ubuntu :
 
 ```sh
 sudo apt install build-essential cmake libsfml-dev
-# Facultatif : graphique de population et de nourriture
+# Pour le graphique de population et de nourriture
 sudo apt install gnuplot
 ```
 
@@ -35,8 +35,8 @@ Fermez la fenêtre pour arrêter la simulation.
 
 ## Utilisation
 
-Les touches `1` à `9` règlent le nombre d'heures simulées par image :
-`1`, `2`, `5`, `10`, `25`, `50`, `100`, `250` ou `500`.
+Les touches `1` à `5` règlent le nombre d'heures simulées par image :
+`1`, `2`, `5`, `10`, `25`
 La carte représente un terrain de 210 × 201 cases ; le panneau latéral affiche
 la population, le stock de nourriture et l'état de la reine.
 
@@ -55,9 +55,9 @@ ctest --test-dir build --output-on-failure
 ```
 
 Une assertion du test de déplacement des ouvrières est actuellement connue
-comme défaillante ; le détail figure dans le [rapport de projet](doc/rapport.pdf).
+comme défaillante ; le détail figure dans le [rapport de projet](doc/rapport.md).
 
 ## Rapport
 
-Le [rapport de projet](doc/rapport.pdf) présente la conception, l'avancement,
+Le [rapport de projet](doc/rapport.md) présente la conception, l'avancement,
 les contributions, les difficultés et les limitations connues.

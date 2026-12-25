@@ -52,7 +52,7 @@ L'éclaireuse se déplace vers une case voisine accessible et la marque comme ex
 
 ### Interface et suivi
 
-L'interface SFML affiche la carte, les fourmis par couleur, leur effectif, le stock de la colonie et l'état de la reine. Les touches `1` à `9` permettent de simuler de 1 à 500 heures par image. Le programme écrit les effectifs et les ressources dans `evolution.txt` ; le script Gnuplot affiche leur évolution.
+L'interface SFML affiche la carte, les fourmis par couleur, leur effectif, le stock de la colonie et l'état de la reine. Les touches `1` à `5` permettent de simuler de 1 à 500 heures par image. Le programme écrit les effectifs et les ressources dans `evolution.txt` ; le script Gnuplot affiche leur évolution.
 
 <!-- pagebreak -->
 
@@ -75,9 +75,8 @@ Le projet comprend la génération du terrain, la gestion des cases et de la col
 ### Répartition dans l'équipe
 
 - **Mathéo Levallois :** conception et développement des fourmis.
-- **Antoine Le Gohebel :** gestion du terrain.
+- **Antoine Le Gohebel :** gestion du terrain et interface graphique.
 
-L'interface, les graphiques et les tests sont présents dans le projet, mais leur répartition précise entre les membres reste à compléter par l'équipe.
 
 <!-- pagebreak -->
 
