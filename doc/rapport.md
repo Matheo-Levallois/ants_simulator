@@ -54,6 +54,8 @@ L'éclaireuse se déplace vers une case voisine accessible et la marque comme ex
 
 L'interface SFML affiche la carte, les fourmis par couleur, leur effectif, le stock de la colonie et l'état de la reine. Les touches `1` à `5` permettent de simuler de 1 à 500 heures par image. Le programme écrit les effectifs et les ressources dans `evolution.txt` ; le script Gnuplot affiche leur évolution.
 
+![Capture de l'interface du simulateur](<image/Capture d'écran 2026-12-27 214840.png>)
+
 <!-- pagebreak -->
 
 ## 3. Difficultés et solutions
@@ -84,11 +86,11 @@ Le projet comprend la génération du terrain, la gestion des cases et de la col
 
 ### Déplacements des ouvrières
 
-`WorkerMove` récupère la case précédente de l'ouvrière, mais ne l'exclut pas de la liste des déplacements possibles. L'ouvrière peut donc revenir sur la case d'où elle vient. Le test `testWorkerDoesNotBounceBetweenTwoCells` échoue actuellement sur ce comportement ; il faut corriger le déplacement puis relancer la suite de tests.
+`WorkerMove` récupère la case précédente de l'ouvrière, mais ne l'exclut pas de la liste des déplacements possibles. L'ouvrière peut donc revenir sur la case d'où elle vient. Le test `testWorkerDoesNotBounceBetweenTwoCells` échoue actuellement sur ce comportement.
 
 ### Phéromones
 
-Le dépôt d'une unité de phéromone pendant chaque action `ReturnToNest`. En revanche, `Field::updatePheromones` ne tient pas compte du paramètre `evaporationRate` : la quantité diminue d'une valeur fixe de 0,25 par mise à jour. La diffusion utilise le paramètre `diffusionRate`. L'évaporation reste donc à rendre cohérente avec le paramètre prévu.
+Le dépôt d'une unité de phéromone pendant chaque action `ReturnToNest`. En revanche, `Field::updatePheromones` ne tient pas compte du paramètre `evaporationRate` : la quantité diminue d'une valeur fixe de 0,25 par mise à jour.
 
 ### Combat et esclavagistes
 
